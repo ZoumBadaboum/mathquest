@@ -47,6 +47,7 @@ body{font-family:'Bricolage Grotesque',system-ui,sans-serif;color:var(--ink);bac
 .card.qb{background:linear-gradient(135deg,#ff5a1f,#ff2e63);color:#fff}.qbt{display:block;font-size:1.55rem;font-weight:800;letter-spacing:.5px;line-height:1.1}.qbs{display:block;font-size:.95rem;font-weight:600;opacity:.95;margin-top:2px}.qb .btn.qbgo{font-size:1.05rem;padding:12px 6px}.qb .mut{color:#fff;opacity:.92}.qb .btn{background:#fff;color:#c43c00}
 .ex table,.opt table{border-collapse:collapse;display:block;overflow-x:auto}.ex th,.ex td,.opt th,.opt td{border:1px solid var(--grid);padding:4px 8px;text-align:center}
 .ex blockquote{border-left:4px dashed var(--blue);margin:8px 0;padding:2px 12px;color:var(--mut)}.ex pre{overflow-x:auto;background:var(--bg);padding:8px;border-radius:8px}.ex h5{margin:14px 0 4px}.qs{font-size:1.05rem;margin:6px 0 12px}
+.fig{margin:12px 0;text-align:center;overflow-x:auto}.fig svg{max-width:100%;height:auto;display:inline-block}.fig text{fill:var(--ink);font:14px 'Bricolage Grotesque',system-ui,sans-serif}.fig .tk{fill:var(--mut);font-size:13px}.fig .lt{font-style:italic;font-weight:600}
 .corr{margin:10px 0}.cb{background:var(--grid);border-radius:10px;padding:4px 12px;margin-top:8px}
 .chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.chips i{font-style:normal;font-size:.72rem;background:var(--grid);padding:1px 7px;border-radius:10px}
 .xrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;border-top:1px solid var(--grid);padding:10px 4px;cursor:pointer}
@@ -76,7 +77,7 @@ td,th{padding:6px;text-align:left}table{width:100%;border-collapse:collapse}tr.m
 // ====== À REMPLIR : Supabase > Project Settings > API ======
 const SB={url:"https://djgbptxrgzjmvozilpou.supabase.co",key:"sb_publishable_n0T6saUF3tmygA3u2a-1OQ_6G-imFxD"}; // ex: url:"https://xxxx.supabase.co", key:"clé anon public"
 // ===========================================================
-const VERSION='1.9.3 · 27/11/2026',MASTER=3; // MASTER = niveau de boîte à atteindre pour qu'une carte soit maîtrisée
+const VERSION='1.10.0 · 28/11/2026',MASTER=3; // MASTER = niveau de boîte à atteindre pour qu'une carte soit maîtrisée
 const A=document.getElementById('app'),day=()=>Math.floor(Date.now()/864e5);
 const wk=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toISOString().slice(0,10)};
 const lvl=x=>Math.floor(Math.sqrt(x/50))+1,need=l=>50*(l-1)*(l-1);
@@ -93,8 +94,8 @@ async function save(){try{if(SB.url)await api('joueurs','POST',P,{Prefer:'resolu
 async function boot(){
   try{const idx=await (await fetch('content/index.json')).json();packs=await Promise.all(idx.map(f=>fetch('content/'+f).then(r=>r.json())))}catch{A.textContent='Contenu introuvable (content/index.json).';return}
   ALL=packs.flatMap(p=>p.cartes.map(c=>({...c,ch:p.id,id:p.id+':'+c.id})));
-  [QCM,EXOS]=await Promise.all(['qcm_bac.json','exos_bac.json'].map(f=>fetch('content/'+f).then(r=>r.ok?r.json():[]).catch(()=>[])));
-  [QCM,EXOS].forEach(L=>L.forEach(q=>q.ch=[...new Set(q.ch.map(c=>ALIAS[c]||c))]));
+  [QCM,EXOS,FIG]=await Promise.all(['qcm_bac.json','exos_bac.json','figures.json'].map((f,i)=>fetch('content/'+f).then(r=>r.ok?r.json():i<2?[]:{}).catch(()=>i<2?[]:{})));
+  [QCM,EXOS].forEach(L=>L.forEach(q=>q.ch=[...new Set(q.ch.map(c=>ALIAS[c]||c))]));figs(QCM,'q');figs(EXOS,'h');
   const me=JSON.parse(localStorage.me||'null');
   if(me&&await login(me.pseudo,me.pin,true))return;
   loginView();
@@ -279,5 +280,54 @@ async function board(k){k=k||'xp';
   R(`<button class="btn alt" onclick="home()">← Retour</button><h2>Classement</h2><p class="mut">Le tri « Flash cards » utilise la moyenne des % de validation des decks (non affichée).</p>
 <div class="card lbx"><div class="lbg lbh"><span></span><span>Joueur</span>${SORTS.map(([c,n])=>`<button class="sorth ${c===k?'on':''}" onclick="board('${c}')">${n} ▼</button>`).join('')}</div>
 ${rows.map((r,i)=>`<div class="lbg lbr ${r.pseudo===P.pseudo?'me':''}"><span class="rk">${md[i]||i+1}</span><span class="who">${avatar(r.av,32)}<b>${esc(r.pseudo)}</b></span><span class="dks">${r.dk.map((v,j)=>`<span class="sc" style="background:${col(v)}">${esc(packs[j].court||packs[j].titre)} ${v}%</span>`).join('')}</span><span>${r.ds==null?'—':`<span class="sc" style="background:${col(r.ds)}">${r.ds}%</span>`}</span><b>${r.xp}</b></div>`).join('')||'<p>Personne pour l\'instant.</p>'}</div>`,1)}
+// ---- Figures : graphiques SVG dessinés depuis content/figures.json (générées par tools/make_figures.py)
+let FIG={},figN=0;
+const FC={r:'#e5484d',b:'#2b6fd6',g:'#0e9aa7',v:'#8e44ad',p:'#e64980',o:'#e08a00',y:'#e0a100',k:'var(--ink)'},fcol=c=>FC[c]||c||FC.r;
+const fnum=v=>{const[i,d]=String(+v.toFixed(4)).split('.');return ((Math.abs(v)>=1000?i.replace(/\B(?=(\d{3})+$)/g,' '):i)+(d?','+d:'')).replace('-','−')};
+const ftx=t=>esc(t).replace(/_(\w+)([^_]*)/g,(m,a,b)=>`<tspan dy="3" font-size=".72em">${a}</tspan>`+(b?`<tspan dy="-3">${b}</tspan>`:''));
+const FD={n:[0,-8,'middle'],s:[0,16,'middle'],e:[8,4,'start'],w:[-8,4,'end'],ne:[7,-6,'start'],nw:[-7,-6,'end'],se:[7,15,'start'],sw:[-7,15,'end']};
+function pchip(p){ // courbe lisse monotone par morceaux : les extrema donnés restent de vrais extrema (pente nulle)
+  const n=p.length,h=[],d=[],m=[];for(let i=0;i<n-1;i++){h[i]=p[i+1][0]-p[i][0];d[i]=(p[i+1][1]-p[i][1])/h[i]}
+  for(let i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:(3*(h[i-1]+h[i]))/((2*h[i]+h[i-1])/d[i-1]+(h[i]+2*h[i-1])/d[i]);
+  const end=(h0,h1,d0,d1)=>{let v=((2*h0+h1)*d0-h0*d1)/(h0+h1);if(Math.sign(v)!==Math.sign(d0))v=0;else if(Math.sign(d0)!==Math.sign(d1)&&Math.abs(v)>3*Math.abs(d0))v=3*d0;return v};
+  m[0]=n>2?end(h[0],h[1],d[0],d[1]):d[0];m[n-1]=n>2?end(h[n-2],h[n-3],d[n-2],d[n-3]):d[0];
+  p.forEach((q,i)=>{if(q[2]!=null)m[i]=q[2]});
+  return p.slice(0,-1).map((q,i)=>[[q[0]+h[i]/3,q[1]+m[i]*h[i]/3],[p[i+1][0]-h[i]/3,p[i+1][1]-m[i+1]*h[i]/3],p[i+1]])}
+function fig(s){
+  const id='fc'+figN++,[x0,x1,y0,y1]=s.ax,[sx,sy]=s.s||[1,1],[gx,gy]=s.g||[sx,sy],[lx,ly]=s.lab||[1,1],ax=s.axes!==0,dx=x1-x0,dy=y1-y0;
+  const ml=ax?36:8,mr=ax?18:8,mt=ax?(s.yl?28:14):8,mb=ax?(s.xl?42:26):8;
+  let pw=430,ph=s.h||290;if(s.o){const u=Math.min(430/dx,(s.h||400)/dy,64);pw=dx*u;ph=dy*u}
+  const W=ml+pw+mr,H=mt+ph+mb,X=x=>ml+(x-x0)*pw/dx,Y=y=>mt+(y1-y)*ph/dy,f=v=>+v.toFixed(2),pt=q=>f(X(q[0]))+' '+f(Y(q[1]));
+  const ay=Math.min(Math.max(0,y0),y1),axx=Math.min(Math.max(0,x0),x1),g=[],mj=[],t=[],e=[],lb=[];
+  if(ax){
+    for(let i=Math.ceil(x0/gx-1e-9);i*gx<=x1+1e-9;i++){const v=i*gx,m=Math.abs(v/sx-Math.round(v/sx))<1e-6;(m?mj:g).push(`M${f(X(v))} ${mt}V${mt+ph}`)}
+    for(let i=Math.ceil(y0/gy-1e-9);i*gy<=y1+1e-9;i++){const v=i*gy,m=Math.abs(v/sy-Math.round(v/sy))<1e-6;(m?mj:g).push(`M${ml} ${f(Y(v))}H${ml+pw}`)}
+    t.push(`<path d="${g.join('')}" stroke="var(--grid)" stroke-width="1" fill="none"/><path d="${mj.join('')}" stroke="var(--mut)" stroke-opacity=".3" stroke-width="1" fill="none"/>`);
+    const xa=Y(ay),ya=X(axx);
+    t.push(`<g stroke="var(--ink)" stroke-width="1.8" fill="none"><path d="M${ml} ${f(xa)}H${f(ml+pw+9)}M${f(ya)} ${mt+ph}V${f(mt-9)}"/></g><g fill="var(--ink)"><path d="M${f(ml+pw+10)} ${f(xa)}l-9 -4v8zM${f(ya)} ${f(mt-10)}l-4 9h8z"/></g>`);
+    for(let i=Math.ceil(x0/sx-1e-9);i*sx<=x1+1e-9;i++){const v=i*sx;t.push(`<path d="M${f(X(v))} ${f(xa-3)}v6" stroke="var(--ink)"/>`);
+      if(i%lx===0&&!(v===0&&axx===0&&ay===0))lb.push(`<text class="tk" x="${f(X(v))}" y="${f(xa+16)}" text-anchor="middle">${fnum(v)}</text>`)}
+    for(let i=Math.ceil(y0/sy-1e-9);i*sy<=y1+1e-9;i++){const v=i*sy;t.push(`<path d="M${f(ya-3)} ${f(Y(v))}h6" stroke="var(--ink)"/>`);
+      if(i%ly===0&&!(v===0&&axx===0&&ay===0))lb.push(`<text class="tk" x="${f(ya-7)}" y="${f(Y(v)+4)}" text-anchor="end">${fnum(v)}</text>`)}
+    if(axx===0&&ay===0)lb.push(`<text class="tk" x="${f(ya-7)}" y="${f(xa+16)}" text-anchor="end">0</text>`);
+    if(s.xl)lb.push(`<text x="${f(ml+pw/2)}" y="${H-6}" text-anchor="middle">${esc(s.xl)}</text>`);
+    if(s.yl)lb.push(`<text x="${f(ya+8)}" y="12">${esc(s.yl)}</text>`)}
+  const lab=(q,tx,d,c)=>{const o=FD[d||'ne'];lb.push(`<text class="lt" x="${f(X(q[0])+o[0])}" y="${f(Y(q[1])+o[1])}" text-anchor="${o[2]}" fill="${fcol(c)}">${ftx(tx)}</text>`)};
+  const sw=(k,w,fl)=>`stroke="${fcol(k)}" stroke-width="${w||2.4}" ${fl?`fill="${fcol(fl)}" fill-opacity=".35"`:'fill="none"'} stroke-linecap="round" stroke-linejoin="round"`;
+  (s.d||[]).forEach(o=>{
+    if(o.k==='C'){const q=o.p.slice().sort((a,b)=>a[0]-b[0]);e.push(`<path d="M${pt(q[0])}${pchip(q).map(b=>'C'+b.map(pt).join(' ')).join('')}" ${sw(o.c,o.w)}/>`)}
+    else if(o.k==='L'){const[a,b]=o.p,k=1e3,u=[a[0]-k*(b[0]-a[0]),a[1]-k*(b[1]-a[1])],v=[a[0]+k*(b[0]-a[0]),a[1]+k*(b[1]-a[1])];e.push(`<path d="M${pt(u)}L${pt(v)}" ${sw(o.c,o.w)}${o.dash?' stroke-dasharray="6 4"':''}/>`)}
+    else if(o.k==='V')e.push(`<path d="M${f(X(o.x))} ${mt}V${mt+ph}" ${sw(o.c,o.w)}/>`);
+    else if(o.k==='H')e.push(`<path d="M${ml} ${f(Y(o.y))}H${ml+pw}" ${sw(o.c,o.w)}/>`);
+    else if(o.k==='P'||o.k==='A'){let q=o.p;if(o.k==='A'){q=[];for(let a=o.a[0];a<=o.a[1]+1e-9;a+=2)q.push([o.c[0]+o.r*Math.cos(a*Math.PI/180),o.c[1]+o.r*Math.sin(a*Math.PI/180)]);if(o.sec)q.unshift(o.c);if(o.sec||o.f)o.z=1}
+      e.push(`<path d="M${q.map(pt).join('L')}${o.z?'Z':''}" ${sw(o.col||o.c,o.w,o.f)}/>`)}
+    else if(o.k==='O')e.push(`<ellipse cx="${f(X(o.c[0]))}" cy="${f(Y(o.c[1]))}" rx="${f(o.r*pw/dx)}" ry="${f(o.r*ph/dy)}" ${sw(o.col,o.w)}/>`);
+    else if(o.k==='M'){const[a,b]=[X(o.p[0]),Y(o.p[1])];lb.push(o.m==='x'?`<path d="M${f(a-4.5)} ${f(b-4.5)}l9 9m0 -9l-9 9" stroke="${fcol(o.c)}" stroke-width="2"/>`:`<circle cx="${f(a)}" cy="${f(b)}" r="3.4" fill="${fcol(o.c)}"/>`);if(o.t)lab(o.p,o.t,o.d,o.c)}
+    else if(o.k==='T')lab(o.p,o.t,o.d,o.c)});
+  return `<svg viewBox="0 0 ${f(W)} ${f(H)}" width="${f(W)}" aria-hidden="true">${t.join('')}<clipPath id="${id}"><rect x="${ml}" y="${mt}" width="${f(pw)}" height="${f(ph)}"/></clipPath><g clip-path="url(#${id})">${e.join('')}</g>${lb.join('')}</svg>`}
+// remplace chaque bloc « [Description du graphique] » par la figure dessinée (la description reste dans aria-label) ; sans figure connue, le texte est conservé
+const FRX=/<blockquote>\s*<p><strong>\[Description[^\]]*\]<\/strong>[\s\S]*?<\/blockquote>/g;
+function figs(L,k){L.forEach(it=>{const sp=FIG[it.id];if(!sp)return;let i=0;it[k]=it[k].replace(FRX,m=>{const s=sp[i++];if(!s)return m;
+  return `<figure class="fig" role="img" aria-label="${esc(m.replace(/<[^>]+>/g,' ').replace(/\[Description[^\]]*\]\s*:?/,'').replace(/[$\\]/g,'').replace(/\s+/g,' ').trim())}">${s.svg||fig(s)}</figure>`})})}
 boot();
 </script></body></html>
