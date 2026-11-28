@@ -18,7 +18,14 @@ body{font-family:'Bricolage Grotesque',system-ui,sans-serif;color:var(--ink);bac
 #top nav{display:flex;gap:6px;margin-left:auto}
 .tb{font:inherit;background:none;border:0;color:var(--ink);cursor:pointer;padding:6px;border-radius:8px;font-size:1rem;white-space:nowrap}.tb:hover,.tb:focus-visible{background:var(--hl);color:#1c2340;outline:0}
 .tb b{display:block;max-width:80px;overflow:hidden;text-overflow:ellipsis}
+.fl{display:inline-flex;align-items:center;gap:2px;font-weight:800;vertical-align:middle;white-space:nowrap}.fl svg{display:block;overflow:visible}.fl .fn{line-height:1}
+.fl .fo{fill:#ff5a1f}.fl .fi{fill:#ffd23f}.fl.m .fo{fill:#ff8a00}.fl.m .fi{fill:#fff3a0}
+.fl.x .fo{fill:#3b82f6}.fl.x .fi{fill:#d6ecff}.fl.x svg{filter:drop-shadow(0 0 4px #5aa9ff)}.fl .sp{fill:#bfe3ff}
+.fl.z{opacity:.6}.fl.z .fo{fill:#9aa3c7}.fl.z .fi{fill:#c9cfe6}.fl.off{opacity:.55;filter:grayscale(.5)}
+@media(prefers-reduced-motion:no-preference){.fl.m svg,.fl.x svg{transform-origin:50% 100%;animation:fk 1.1s ease-in-out infinite alternate}.fl.x svg{animation-duration:.75s}@keyframes fk{from{transform:scale(1) rotate(-2deg)}to{transform:scale(1.08,1.12) rotate(2deg)}}.fl .sp{animation:sp 1.4s ease-in infinite}.fl .sp.b{animation-delay:.7s}@keyframes sp{from{transform:translateY(0);opacity:1}to{transform:translateY(-10px);opacity:0}}.fl.up svg{animation:fu .7s}@keyframes fu{0%{transform:scale(.6)}60%{transform:scale(1.35)}100%{transform:scale(1)}}}
 .lv{width:60px;font-size:.8rem}.lv .bar{height:8px}.lb{display:none}
+@media(max-width:699px){#top{gap:6px;padding:8px}.tb b{max-width:56px}}
+@media(max-width:380px){#top{gap:3px;padding:8px 4px}.tb{padding:4px}.tb b{max-width:44px}.nb{padding:5px 6px;gap:0}.fl .fn{font-size:.85em}}
 @media(min-width:700px){.lb{display:inline}.lv{width:160px}.tb b{max-width:220px}}
 .hs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 6px 12px 0}.hs .card{flex:0 0 min(300px,82%);scroll-snap-align:start;margin:8px 0}
 .nb{font:inherit;font-weight:600;font-size:.9rem;display:flex;align-items:center;gap:6px;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:6px 9px;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
@@ -77,7 +84,7 @@ td,th{padding:6px;text-align:left}table{width:100%;border-collapse:collapse}tr.m
 // ====== À REMPLIR : Supabase > Project Settings > API ======
 const SB={url:"https://djgbptxrgzjmvozilpou.supabase.co",key:"sb_publishable_n0T6saUF3tmygA3u2a-1OQ_6G-imFxD"}; // ex: url:"https://xxxx.supabase.co", key:"clé anon public"
 // ===========================================================
-const VERSION='1.10.0 · 28/11/2026',MASTER=3; // MASTER = niveau de boîte à atteindre pour qu'une carte soit maîtrisée
+const VERSION='1.11.0 · 28/11/2026',MASTER=3; // MASTER = niveau de boîte à atteindre pour qu'une carte soit maîtrisée
 const A=document.getElementById('app'),day=()=>Math.floor(Date.now()/864e5);
 const wk=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toISOString().slice(0,10)};
 const lvl=x=>Math.floor(Math.sqrt(x/50))+1,need=l=>50*(l-1)*(l-1);
@@ -116,8 +123,8 @@ function mastered(ch){return ALL.filter(c=>c.ch===ch&&(P.progression[c.id]?.b||0
 function prog(ch){const c=ALL.filter(x=>x.ch===ch);return Math.round(c.reduce((a,x)=>a+Math.min(MASTER,P.progression[x.id]?.b||0),0)/(MASTER*c.length)*100)}
 function resume(){const s=P.progression._s;ev=s.ev;ALL.forEach(c=>c.again=0);const seen={};Q=s.ids.map(id=>{const c=ALL.find(x=>x.id===id);if(c&&seen[id])c.again=1;seen[id]=1;return c}).filter(Boolean);Q.ch=s.ch;qi=s.qi;combo=s.combo;gained=s.gained;good=s.good;qview()}
 function bar(){const t=document.getElementById('top');if(!P){t.style.display='none';t.innerHTML='';return}
-  const l=lvl(P.xp),pc=Math.min(100,(P.xp-need(l))/(need(l+1)-need(l))*100|0);t.style.display='flex';
-  t.innerHTML=`<button class="tb av-b" onclick="shop()" aria-label="Mon avatar">${avatar(G().av,36)}</button><button class="tb" onclick="home()" aria-label="Accueil"><b><span class="lb">Salut </span>${esc(P.pseudo)}</b></button><button class="lv" onclick="succ()" aria-label="Succès">${ACH.some(claimable)?'<span class="dot"></span>':''}<b>Niv. ${l}</b><div class="bar"><i style="width:${pc}%"></i></div></button><nav><button class="nb pri" onclick="evalStart('all')" title="Éval" aria-label="Éval"><span class="ic">🎓</span><span class="lb">EVAL</span></button><button class="nb" onclick="board('xp')" title="Classement" aria-label="Classement"><span class="ic">🏆</span><span class="lb">Classement</span></button><button class="nb out" onclick="out()" title="Déconnexion" aria-label="Déconnexion"><span class="ic">🚪</span><span class="lb">Déconnexion</span></button></nav>`}
+  const sS=sk(G()),up=sfx;sfx=0;const l=lvl(P.xp),pc=Math.min(100,(P.xp-need(l))/(need(l+1)-need(l))*100|0);t.style.display='flex';
+  t.innerHTML=`<button class="tb av-b" onclick="shop()" aria-label="Mon avatar">${avatar(G().av,36)}</button><button class="tb" onclick="home()" aria-label="Accueil"><b><span class="lb">Salut </span>${esc(P.pseudo)}</b></button><button class="lv" onclick="succ()" aria-label="Succès">${ACH.some(claimable)?'<span class="dot"></span>':''}<b>Niv. ${l}</b><div class="bar"><i style="width:${pc}%"></i></div></button>${flame(sS.n,26,sS.on,up)}<nav><button class="nb pri" onclick="evalStart('all')" title="Éval" aria-label="Éval"><span class="ic">🎓</span><span class="lb">EVAL</span></button><button class="nb" onclick="board('xp')" title="Classement" aria-label="Classement"><span class="ic">🏆</span><span class="lb">Classement</span></button><button class="nb out" onclick="out()" title="Déconnexion" aria-label="Déconnexion"><span class="ic">🚪</span><span class="lb">Déconnexion</span></button></nav>`}
 function home(){touchDay();bar();const due=ALL.filter(c=>!P.progression[c.id]||P.progression[c.id].due<=day()).length;
   const S=P.progression._s,sv=S?`<div class="card"><b>Séance en cours</b> <span class="mut">${S.ev?'éval':'révision'} · ${Math.min(S.qi,S.ids.length)}/${S.ids.length}</span><br><button class="btn" onclick="resume()">Reprendre</button><button class="btn alt" onclick="delete P.progression._s;save();home()">Abandonner</button></div>`:'';
   R(`${sv}<div class="card"><span class="mut">${P.xp} XP</span>${stats('all')}</div>
@@ -138,6 +145,13 @@ const ACH=[{id:'rv',n:'Bûcheur',d:'Réponds à des cartes en révision',t:[10,5
 {id:'cb',n:'Chapitre bouclé',d:'Chapitres maîtrisés à 100 %',t:[1,2,3]},{id:'xp',n:'Chasseur d\'XP',d:'XP totale',t:[200,1000,3000]},
 {id:'lv',n:'Niveau supérieur',d:'Niveau atteint',t:[3,5,10]},{id:'dj',n:'Assidu',d:'Jours différents joués',t:[3,7,14]}];
 const tier=a=>a.t.filter(x=>ST[a.id]()>=x).length,claimable=a=>tier(a)>(G().cl[a.id]||0);
+// ---- Série (flamme) : nb de jours d'affilée avec au moins une réponse. Jour = jour UTC (change à 00:00 UTC), stocké dans _g.s.st={n,d}
+let sfx=0;
+const sk=(g,t=day())=>{const s=g&&g.s&&g.s.st;return s&&s.d>=t-1&&s.d<=t?{n:s.n,on:s.d===t}:{n:0,on:false}}; // série vivante si jouée aujourd'hui ou hier
+function streakBump(){const s=G().s,t=day(),st=s.st||(s.st={n:0,d:0});if(st.d===t)return;st.n=st.d===t-1?st.n+1:1;st.d=t;sfx=1}
+const FLP='M12.5 1C13 7 20 10.5 20 19.5A8 8 0 0 1 4 19.5C4 14.5 7 12.5 8.5 8C10 10 10.7 11.3 11.4 12.4C12.9 9.5 13.3 5.2 12.5 1Z',FLI='M12 17C13 19 16 20.5 16 23.5A4 4 0 0 1 8 23.5C8 21 10.5 20 12 17Z';
+function flame(n,h,on,up){const k=!n?'z':n>=10?'x':n>=5?'m':'s',tt=n?n+' jour'+(n>1?'s':'')+" d'affilée"+(on?'':" · joue aujourd'hui pour garder ta série"):"Réponds à une question pour lancer ta série";
+  return `<span class="fl ${k}${on||!n?'':' off'}${up?' up':''}" title="${tt}" role="img" aria-label="${tt}"><svg viewBox="0 0 24 30" width="${Math.round(h*.8)}" height="${h}" aria-hidden="true"><path class="fo" d="${FLP}"/><path class="fi" d="${FLI}"/>${k==='x'?'<circle class="sp" cx="5" cy="10" r="1.3"/><circle class="sp b" cx="20" cy="12" r="1.1"/>':''}</svg><span class="fn">${n}</span></span>`}
 function touchDay(){const g=G(),d=day();if(!g.s.dd.includes(d)){g.s.dd.push(d);if(g.s.dd.length>60)g.s.dd.shift();save()}}
 function claim(id){const a=ACH.find(x=>x.id===id),t=tier(a),c=G().cl[id]||0;if(t<=c)return;for(let i=c;i<t;i++)G().ru+=RW[i];G().cl[id]=t;save();bar();succ()}
 function succ(){const g=G();R(`<div class="row"><h2>Succès</h2><span class="rub">${rb()} ${g.ru}</span></div><div class="row"><button class="btn alt" onclick="home()">← Retour</button><button class="btn" onclick="shop()">Avatar et boutique</button></div>
@@ -216,7 +230,7 @@ function qbView(){const q=QB.Q[QB.i];QB.done=false;
 function qbPick(j){if(QB.done)return;QB.done=true;const q=QB.Q[QB.i],ok=j===q.ok;
   document.querySelectorAll('.opt').forEach((b,k)=>{if(k===q.ok)b.classList.add('ok');else if(k===j)b.classList.add('ko')});
   let xp=2;if(ok){QB.combo++;QB.good++;xp=Math.round(15*Math.min(2,1+.1*(QB.combo-1)))}else QB.combo=0;
-  const g=G();g.s.rv++;g.s.mc=Math.max(g.s.mc,QB.combo);X().qs[q.id]=ok?1:0;P.xp+=xp;P.xp_semaine+=xp;QB.xp+=xp;save();bar();
+  const g=G();g.s.rv++;g.s.mc=Math.max(g.s.mc,QB.combo);streakBump();X().qs[q.id]=ok?1:0;P.xp+=xp;P.xp_semaine+=xp;QB.xp+=xp;save();bar();
   document.getElementById('fb').innerHTML=`<div class="card pop"><b class="${ok?'':'err'}">${ok?'Juste !':'Pas tout à fait.'}</b> <span class="hl">+${xp} XP</span><br><button class="btn" onclick="qbNext()">${QB.i+1<QB.Q.length?'Suivant':'Voir mon score'}</button></div>`}
 function qbNext(){QB.i++;QB.i<QB.Q.length?qbView():qbEnd()}
 function qbEnd(){const pc=Math.round(QB.good/QB.Q.length*100),x=X();x.qh.push({s:pc,t:Date.now()});if(x.qh.length>30)x.qh.shift();save();
@@ -233,7 +247,7 @@ function exo(id){const e=EXOS.find(x=>x.id===id),r=X().ex[id];
   R(`<div class="row"><button class="btn alt" onclick="xback()">← Retour</button><span class="mut">${e.pts} pts</span></div><h2>${e.reg} · Exercice ${e.n}</h2><div class="chips">${e.ch.map(c=>`<i>${c}</i>`).join('')}</div>${r?`<p class="mut">Dernière fois : ${dfr(r.d)} (${['pas réussi','presque réussi','réussi'][r.n]})</p>`:''}<div class="card ex">${e.h}</div>
 <div class="card"><b>Comment ça s'est passé ?</b><p class="mut">Cherche sur papier, regarde les corrections, puis note-toi.</p><div class="acts"><button class="btn alt" onclick="rate('${id}',0)">Pas réussi</button><button class="btn alt" onclick="rate('${id}',1)">Presque</button><button class="btn" onclick="rate('${id}',2)">Réussi</button></div></div>`)}
 function rate(id,n){const x=X(),r=x.ex[id],W=[10,25,50],prev=r?(r.h||[r]).reduce((a,b)=>Math.max(a,b.n),-1):-1,xp=n>prev?W[n]-(prev>=0?W[prev]:0):0,d=today();
-  x.ex[id]={d,n,h:[...(r?(r.h||[r]):[]),{d,n}].slice(-10)};P.xp+=xp;P.xp_semaine+=xp;save();bar();xback()}
+  x.ex[id]={d,n,h:[...(r?(r.h||[r]):[]),{d,n}].slice(-10)};streakBump();P.xp+=xp;P.xp_semaine+=xp;save();bar();xback()}
 // ---- Consultation
 let ci=0,cl=[],flipped=false;
 function consult(ch){cl=ALL.filter(c=>c.ch===ch);ci=0;flipped=false;cview()}
@@ -256,7 +270,7 @@ function done(ok,ty){
   else if(ok){combo++;xp=Math.round(10*cur.d*(ty?1.5:1)*Math.min(2,1+.1*(combo-1)));good++}
   else{combo=0;if(!cur.again){cur.again=1;Q.push(cur)}}
   {const s=P.progression[cur.id]||{b:0};s.b=ok?Math.min(5,s.b+1):Math.max(0,s.b-1);s.due=day()+[0,1,2,4,8,16][s.b];P.progression[cur.id]=s;if(!was&&s.b>=MASTER)nm++}
-  {const g=G();if(!ev)g.s.rv++;g.s.mc=Math.max(g.s.mc,combo)}P.xp+=xp;P.xp_semaine+=xp;gained+=xp;P.progression._s={ev,ch:Q.ch,ids:Q.map(c=>c.id),qi:qi+1,combo,gained,good};save();bar();
+  {const g=G();if(!ev)g.s.rv++;g.s.mc=Math.max(g.s.mc,combo)}streakBump();P.xp+=xp;P.xp_semaine+=xp;gained+=xp;P.progression._s={ev,ch:Q.ch,ids:Q.map(c=>c.id),qi:qi+1,combo,gained,good};save();bar();
   const fb=document.getElementById('fb');fb.innerHTML=`<div class="card pop"><b class="${ok?'':'err'}">${ok?'Juste !':'Pas tout à fait.'}</b> <span class="hl">+${xp} XP</span>${ok?'':`<p>Réponse : ${cur.a}</p>`}<button class="btn" onclick="qi++;qview()">Suivant</button></div>`;renderMathInElement(fb,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})
 }
 function end(){delete P.progression._s;save();
@@ -275,11 +289,11 @@ async function board(k){k=k||'xp';
   if(!SB.url)return R(`<button class="btn alt" onclick="home()">← Retour</button><div class="card">Le classement s'active quand Supabase est configuré (voir README).</div>`);
   let rows=[];try{rows=await api('joueurs?select=pseudo,xp,progression&order=xp.desc&limit=200')}catch{}
   rows=rows.map(r=>{const pr=r.progression||{},ev=pr._ev||[],dk=packs.map(p=>Math.round(100*p.cartes.filter(c=>(pr[p.id+':'+c.id]?.b||0)>=MASTER).length/p.cartes.length));
-    return {pseudo:r.pseudo,xp:r.xp,dk,fc:dk.reduce((a,b)=>a+b,0)/(dk.length||1),ds:ev.length?Math.round(ev.reduce((a,e)=>a+e.s,0)/ev.length):null,av:(pr._g&&pr._g.av)||{}}});
+    return {pseudo:r.pseudo,xp:r.xp,dk,fc:dk.reduce((a,b)=>a+b,0)/(dk.length||1),ds:ev.length?Math.round(ev.reduce((a,e)=>a+e.s,0)/ev.length):null,av:(pr._g&&pr._g.av)||{},st:sk(pr._g)}});
   rows.sort((a,b)=>(b[k]??-1)-(a[k]??-1));const md=['🥇','🥈','🥉'];
   R(`<button class="btn alt" onclick="home()">← Retour</button><h2>Classement</h2><p class="mut">Le tri « Flash cards » utilise la moyenne des % de validation des decks (non affichée).</p>
 <div class="card lbx"><div class="lbg lbh"><span></span><span>Joueur</span>${SORTS.map(([c,n])=>`<button class="sorth ${c===k?'on':''}" onclick="board('${c}')">${n} ▼</button>`).join('')}</div>
-${rows.map((r,i)=>`<div class="lbg lbr ${r.pseudo===P.pseudo?'me':''}"><span class="rk">${md[i]||i+1}</span><span class="who">${avatar(r.av,32)}<b>${esc(r.pseudo)}</b></span><span class="dks">${r.dk.map((v,j)=>`<span class="sc" style="background:${col(v)}">${esc(packs[j].court||packs[j].titre)} ${v}%</span>`).join('')}</span><span>${r.ds==null?'—':`<span class="sc" style="background:${col(r.ds)}">${r.ds}%</span>`}</span><b>${r.xp}</b></div>`).join('')||'<p>Personne pour l\'instant.</p>'}</div>`,1)}
+${rows.map((r,i)=>`<div class="lbg lbr ${r.pseudo===P.pseudo?'me':''}"><span class="rk">${md[i]||i+1}</span><span class="who">${avatar(r.av,32)}<b>${esc(r.pseudo)}</b>${r.st.n?flame(r.st.n,18,r.st.on):''}</span><span class="dks">${r.dk.map((v,j)=>`<span class="sc" style="background:${col(v)}">${esc(packs[j].court||packs[j].titre)} ${v}%</span>`).join('')}</span><span>${r.ds==null?'—':`<span class="sc" style="background:${col(r.ds)}">${r.ds}%</span>`}</span><b>${r.xp}</b></div>`).join('')||'<p>Personne pour l\'instant.</p>'}</div>`,1)}
 // ---- Figures : graphiques SVG dessinés depuis content/figures.json (générées par tools/make_figures.py)
 let FIG={},figN=0;
 const FC={r:'#e5484d',b:'#2b6fd6',g:'#0e9aa7',v:'#8e44ad',p:'#e64980',o:'#e08a00',y:'#e0a100',k:'var(--ink)'},fcol=c=>FC[c]||c||FC.r;
@@ -329,5 +343,7 @@ function fig(s){
 const FRX=/<blockquote>\s*<p><strong>\[Description[^\]]*\]<\/strong>[\s\S]*?<\/blockquote>/g;
 function figs(L,k){L.forEach(it=>{const sp=FIG[it.id];if(!sp)return;let i=0;it[k]=it[k].replace(FRX,m=>{const s=sp[i++];if(!s)return m;
   return `<figure class="fig" role="img" aria-label="${esc(m.replace(/<[^>]+>/g,' ').replace(/\[Description[^\]]*\]\s*:?/,'').replace(/[$\\]/g,'').replace(/\s+/g,' ').trim())}">${s.svg||fig(s)}</figure>`})})}
+function tick(){setTimeout(()=>{if(P)bar();tick()},864e5-Date.now()%864e5+1500)} // prochain minuit UTC
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&P)bar()});tick();
 boot();
 </script></body></html>
