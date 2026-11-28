@@ -51,7 +51,7 @@ body{font-family:'Bricolage Grotesque',system-ui,sans-serif;color:var(--ink);bac
 .dks{display:flex;gap:4px}.dks .sc{font-size:.72rem;padding:1px 6px}
 .sorth{font:inherit;font-weight:700;background:none;border:0;color:var(--ink);cursor:pointer;padding:4px;border-radius:6px;text-align:left}.sorth.on{background:var(--hl);color:#1c2340}
 .rt{display:flex;align-items:center;gap:8px}.rt .btn{margin:0}.promo{width:120px;margin:0;font-size:.8rem;padding:6px 8px;border-width:1px;text-transform:uppercase}.promo::placeholder{color:var(--mut)}
-.card.qb{background:linear-gradient(135deg,#ff5a1f,#ff2e63);color:#fff}.qbt{display:block;font-size:1.55rem;font-weight:800;letter-spacing:.5px;line-height:1.1}.qbs{display:block;font-size:.95rem;font-weight:600;opacity:.95;margin-top:2px}.qb .btn.qbgo{font-size:1.05rem;padding:12px 6px}.qb .mut{color:#fff;opacity:.92}.qb .btn{background:#fff;color:#c43c00}
+.card.qb{background:linear-gradient(135deg,#ff5a1f,#ff2e63);color:#fff}.qbt{display:block;font-size:1.55rem;font-weight:800;letter-spacing:.5px;line-height:1.1}.qbs{display:block;font-size:.95rem;font-weight:600;opacity:.95;margin-top:2px}.qb .btn.qbgo{font-size:1.05rem;padding:12px 6px}.qb .mut{color:#fff;opacity:.92}.qb .btn{background:#fff;color:#c43c00}.card.qb.au{background:linear-gradient(135deg,#2b6fd6,#7c3aed)}.qb.au .btn{color:#4a2fc4}
 .ex table,.opt table{border-collapse:collapse;display:block;overflow-x:auto}.ex th,.ex td,.opt th,.opt td{border:1px solid var(--grid);padding:4px 8px;text-align:center}
 .ex blockquote{border-left:4px dashed var(--blue);margin:8px 0;padding:2px 12px;color:var(--mut)}.ex pre{overflow-x:auto;background:var(--bg);padding:8px;border-radius:8px}.ex h5{margin:14px 0 4px}.qs{font-size:1.05rem;margin:6px 0 12px}
 .fig{margin:12px 0;text-align:center;overflow-x:auto}.fig svg{max-width:100%;height:auto;display:inline-block}.fig text{fill:var(--ink);font:14px 'Bricolage Grotesque',system-ui,sans-serif}.fig .tk{fill:var(--mut);font-size:13px}.fig .lt{font-style:italic;font-weight:600}
@@ -61,7 +61,7 @@ body{font-family:'Bricolage Grotesque',system-ui,sans-serif;color:var(--ink);bac
 .xrow:first-child{border-top:0}.xrow:hover,.xrow:focus-visible{background:var(--hl);color:#1c2340;outline:0}.xt{display:flex;flex-direction:column;gap:2px;min-width:0}.xr{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .xs{font-size:.78rem;font-weight:700;white-space:nowrap;padding:2px 8px;border-radius:8px;border:2px solid var(--ink)}.s0{background:#e5484d;color:#fff}.s1{background:#f5a524;color:#1c2340}.s2{background:#1f9d55;color:#fff}
 select{font:inherit;width:100%;padding:10px;border:2px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);margin-bottom:8px}
-.chk{display:flex;align-items:center;gap:8px;padding:5px 0;cursor:pointer}.chk.off{opacity:.5}input[type=checkbox]{width:20px;height:20px;padding:0;margin:0;accent-color:var(--blue)}
+.chk{display:flex;align-items:center;gap:8px;padding:5px 0;cursor:pointer}.chk.off{opacity:.5}input[type=checkbox]{width:20px;height:20px;padding:0;margin:0;accent-color:var(--blue);flex:none}
 .lock{opacity:.55;border-style:dashed;box-shadow:none;text-align:center}
 footer{margin:28px 0 8px;text-align:center;font-size:.8rem;color:var(--mut)}.lnk{font:inherit;background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer}
 h1{font-size:2.2rem;font-weight:800;margin:.2em 0}h2{margin:.6em 0 .3em}
@@ -84,7 +84,7 @@ td,th{padding:6px;text-align:left}table{width:100%;border-collapse:collapse}tr.m
 // ====== À REMPLIR : Supabase > Project Settings > API ======
 const SB={url:"https://djgbptxrgzjmvozilpou.supabase.co",key:"sb_publishable_n0T6saUF3tmygA3u2a-1OQ_6G-imFxD"}; // ex: url:"https://xxxx.supabase.co", key:"clé anon public"
 // ===========================================================
-const VERSION='1.11.0 · 28/11/2026',MASTER=3; // MASTER = niveau de boîte à atteindre pour qu'une carte soit maîtrisée
+const VERSION='1.12.1 · 28/11/2026',MASTER=3; // MASTER = niveau de boîte à atteindre pour qu'une carte soit maîtrisée
 const A=document.getElementById('app'),day=()=>Math.floor(Date.now()/864e5);
 const wk=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toISOString().slice(0,10)};
 const lvl=x=>Math.floor(Math.sqrt(x/50))+1,need=l=>50*(l-1)*(l-1);
@@ -93,7 +93,7 @@ const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1
 const norm=s=>s.toLowerCase().replace(/\s|\\/g,'').replace(/π/g,'pi').replace(/[−–]/g,'-').replace(/²/g,'^2').replace(/[×·]/g,'*').replace(/δ/g,'delta');
 const esc=s=>s.replace(/[<>&"]/g,'');
 const R=(h,w)=>{A.className=w?'':'n';A.innerHTML=h;renderMathInElement(A,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})};
-let QCM=[],EXOS=[],xfil='',QB={},nm=0,ev=false,P=null,packs=[],ALL=[],Q=[],qi=0,combo=0,gained=0,good=0,cur=null;
+let QCM=[],EXOS=[],AU=[],AUT=[],AUTO={},xfil='',QB={},nm=0,ev=false,P=null,packs=[],ALL=[],Q=[],qi=0,combo=0,gained=0,good=0,cur=null;
 
 async function api(path,m='GET',b,h={}){const r=await fetch(SB.url+'/rest/v1/'+path,{method:m,body:b&&JSON.stringify(b),headers:{apikey:SB.key,...(SB.key.startsWith('eyJ')?{Authorization:'Bearer '+SB.key}:{}),'Content-Type':'application/json',...h}});if(!r.ok)throw new Error(r.status+' '+await r.text());return r.status===204?null:r.json().catch(()=>null)}
 async function save(){try{if(SB.url)await api('joueurs','POST',P,{Prefer:'resolution=merge-duplicates'});else localStorage['p_'+P.pseudo]=JSON.stringify(P)}catch{}}
@@ -101,8 +101,9 @@ async function save(){try{if(SB.url)await api('joueurs','POST',P,{Prefer:'resolu
 async function boot(){
   try{const idx=await (await fetch('content/index.json')).json();packs=await Promise.all(idx.map(f=>fetch('content/'+f).then(r=>r.json())))}catch{A.textContent='Contenu introuvable (content/index.json).';return}
   ALL=packs.flatMap(p=>p.cartes.map(c=>({...c,ch:p.id,id:p.id+':'+c.id})));
-  [QCM,EXOS,FIG]=await Promise.all(['qcm_bac.json','exos_bac.json','figures.json'].map((f,i)=>fetch('content/'+f).then(r=>r.ok?r.json():i<2?[]:{}).catch(()=>i<2?[]:{})));
+  [QCM,EXOS,FIG,AUTO]=await Promise.all(['qcm_bac.json','exos_bac.json','figures.json','automatismes.json'].map((f,i)=>fetch('content/'+f).then(r=>r.ok?r.json():i<2?[]:{}).catch(()=>i<2?[]:{})));
   [QCM,EXOS].forEach(L=>L.forEach(q=>q.ch=[...new Set(q.ch.map(c=>ALIAS[c]||c))]));figs(QCM,'q');figs(EXOS,'h');
+  AUT=AUTO.themes||[];AU=(AUTO.q||[]).map(q=>{const t=AUT.find(x=>x.c===q.c)||{};return {...q,reg:'Semaine '+t.w+' · '+(t.k||q.c)+' – '+t.t}});
   const me=JSON.parse(localStorage.me||'null');
   if(me&&await login(me.pseudo,me.pin,true))return;
   loginView();
@@ -129,8 +130,8 @@ function home(){touchDay();bar();const due=ALL.filter(c=>!P.progression[c.id]||P
   const S=P.progression._s,sv=S?`<div class="card"><b>Séance en cours</b> <span class="mut">${S.ev?'éval':'révision'} · ${Math.min(S.qi,S.ids.length)}/${S.ids.length}</span><br><button class="btn" onclick="resume()">Reprendre</button><button class="btn alt" onclick="delete P.progression._s;save();home()">Abandonner</button></div>`:'';
   R(`${sv}<div class="card"><span class="mut">${P.xp} XP</span>${stats('all')}</div>
   <div class="row"><h2>Flash cards</h2>${due?`<button class="btn" onclick="rev('all')">Révision du jour · ${due} à revoir</button>`:''}</div>
-  <div class="hs">${QCM.length?qbCard():''}${packs.map(p=>{const n=p.cartes.length;return `<div class="card ch"><b class="t">${p.titre}</b><div class="mut">${p.niveau} · ${mastered(p.id)}/${n} maîtrisées</div><div class="pr"><div class="bar"><i style="width:${prog(p.id)}%"></i></div><span>${prog(p.id)} %</span></div><div class="st">${stats(p.id)||'<div class="mut">Pas encore d\'éval</div>'}</div><div class="acts"><button class="btn alt" onclick="consult('${p.id}')">Consulter</button><button class="btn" onclick="rev('${p.id}')">Réviser</button><button class="btn alt" onclick="evalStart('${p.id}')">Éval</button></div></div>`}).join('')}</div>
-  <h2>Exo express</h2><div class="card lock">🔒 Section à venir</div>
+  <div class="hs">${packs.map(p=>{const n=p.cartes.length;return `<div class="card ch"><b class="t">${p.titre}</b><div class="mut">${p.niveau} · ${mastered(p.id)}/${n} maîtrisées</div><div class="pr"><div class="bar"><i style="width:${prog(p.id)}%"></i></div><span>${prog(p.id)} %</span></div><div class="st">${stats(p.id)||'<div class="mut">Pas encore d\'éval</div>'}</div><div class="acts"><button class="btn alt" onclick="consult('${p.id}')">Consulter</button><button class="btn" onclick="rev('${p.id}')">Réviser</button><button class="btn alt" onclick="evalStart('${p.id}')">Éval</button></div></div>`}).join('')}</div>
+  <h2 id="xe">Exo express</h2>${AU.length||QCM.length?`<div class="hs">${AU.length?auCard():''}${QCM.length?qbCard():''}</div>`:'<div class="card lock">🔒 Section à venir</div>'}
   <h2 id="xs">Exos types bac</h2>${exoSection()}
   <footer>MathQuest v${VERSION} · <button class="lnk" onclick="legal()">Crédits et mentions légales</button></footer>`,1)}
 function legal(){R(`<button class="btn alt" onclick="home()">← Retour</button><h2>Crédits et mentions légales</h2><div class="card"><p><b>Éditeur :</b> ZoumB</p><p><b>Contenu des cours :</b> Merci à M. K pour les cours</p><p><b>Hébergement du site :</b> GitHub Pages (GitHub, Inc., San Francisco, États-Unis). <b>Base de données :</b> Supabase.</p><p><b>Données collectées :</b> uniquement ton pseudo, ton PIN (stocké haché), ton XP, tes scores et ta progression. Aucun nom, e-mail ni cookie publicitaire. Ton pseudo est mémorisé dans le stockage local de ton navigateur pour te reconnecter. N'utilise pas ton vrai nom.</p><p><b>Suppression :</b> pour effacer ton compte, contacte l'éditeur.</p></div>`)}
@@ -211,7 +212,7 @@ const X=()=>P.progression._x||(P.progression._x={q:null,qs:{},qh:[],ex:{}});
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},dfr=d=>d.split('-').reverse().join('/');
 const qchs=()=>{const m={};QCM.forEach(q=>q.ch.forEach(c=>m[c]=(m[c]||0)+1));return m};
 const qpref=()=>{const x=X();return x.q||(x.q={ch:Object.keys(qchs())})};
-function qbStats(){const L=X().qh;if(!L.length)return '<div class="mut" style="margin:4px 0">Pas encore de série</div>';const best=Math.max(...L.map(e=>e.s)),l5=L.slice(-5),avg=Math.round(l5.reduce((a,e)=>a+e.s,0)/l5.length);
+function qbStats(L=X().qh){if(!L.length)return '<div class="mut" style="margin:4px 0">Pas encore de série</div>';const best=Math.max(...L.map(e=>e.s)),l5=L.slice(-5),avg=Math.round(l5.reduce((a,e)=>a+e.s,0)/l5.length);
   return `<div class="sts"><div><span class="mut">Meilleur</span><span class="sc" style="background:${col(best)}">${best}%</span></div><div><span class="mut">Moy. ${l5.length>1?l5.length+' derniers':'dernier'}</span><span class="sc" style="background:${col(avg)}">${avg}%</span></div></div>`}
 const qbCard=()=>`<div class="card ch qb"><div><span class="qbt">QCM BAC</span><span class="qbs">Annales 2026</span></div><div class="mut">${QCM.length} questions · choisis tes chapitres</div><div class="st">${qbStats()}</div><div class="acts"><button class="btn qbgo" onclick="qbSetup()">S'entraîner →</button></div></div>`;
 function qbPref(init){const pf=qpref(),els=[...document.querySelectorAll('.qc')];if(!init&&els.length)pf.ch=els.filter(e=>e.checked).map(e=>e.value);
@@ -220,21 +221,35 @@ function qbPref(init){const pf=qpref(),els=[...document.querySelectorAll('.qc')]
 function qb2(v){document.querySelectorAll('.qc').forEach(e=>{if(N2CH.includes(e.value))e.checked=v});qbPref()}
 function qbSetup(){const m=qchs(),pf=qpref(),g2=N2CH.filter(c=>m[c]),g1=Object.keys(m).filter(c=>!N2CH.includes(c));
   const box=c=>`<label class="chk${m[c]?'':' off'}"><input type="checkbox" class="qc" value="${esc(c)}" ${pf.ch.includes(c)?'checked':''} ${m[c]?'':'disabled'} onchange="qbPref()"> ${c} <span class="mut">(${m[c]||0})</span></label>`;
-  R(`<button class="btn alt" onclick="home()">← Retour</button><h2>QCM Bac</h2><p class="mut">Questions des annales 2026. Coche les chapitres à réviser, tes choix sont mémorisés.</p>${qbStats()}
+  R(`<button class="btn alt" onclick="xexp()">← Retour</button><h2>QCM Bac</h2><p class="mut">Questions des annales 2026. Coche les chapitres à réviser, tes choix sont mémorisés.</p>${qbStats()}
 <div class="card"><label class="chk"><input type="checkbox" id="q2" onchange="qb2(this.checked)"> <b>Niveau 2nde</b> <span class="mut">(tous les chapitres de 2nde)</span></label>${g2.map(box).join('')}</div>
 <div class="card"><b>Première</b>${g1.map(box).join('')}<p class="mut" style="margin:8px 0 0">Seules ${QCM.filter(q=>q.ch.some(c=>!N2CH.includes(c))).length} questions des annales touchent la Première (dont ${QCM.filter(q=>!q.n2).length} vraiment hors niveau 2nde) : le gros de la Première se travaille dans les exos.</p></div><div class="row"><span class="mut" id="qn"></span><button class="btn" id="qgo" onclick="qbStart()">Lancer une série de 10</button></div>`);qbPref(1)}
 function qbStart(){const pf=qpref(),qs=X().qs,rk=q=>q.id in qs?(qs[q.id]?2:1):0,pool=QCM.filter(q=>q.ch.some(c=>pf.ch.includes(c)));if(!pool.length)return;
   QB={Q:shuf(pool).sort((a,b)=>rk(a)-rk(b)).slice(0,10),i:0,good:0,xp:0,combo:0,done:false};qbView()}
 function qbView(){const q=QB.Q[QB.i];QB.done=false;
-  R(`<div class="row"><button class="btn alt" onclick="home()">Quitter</button><span class="mut">${QB.i+1}/${QB.Q.length} · série ×${Math.min(2,1+.1*QB.combo).toFixed(1)}</span></div><div class="card pop ex"><div class="mut">${q.reg} · Question ${q.n}</div><div class="qs">${q.q}</div>${q.o.map((o,j)=>`<div class="opt" role="button" tabindex="0" onclick="qbPick(${j})"><b>${'ABCD'[j]}.</b> ${o}</div>`).join('')}</div><div id="fb"></div>`)}
+  R(`<div class="row"><button class="btn alt" onclick="xexp()">Quitter</button><span class="mut">${QB.i+1}/${QB.Q.length} · série ×${Math.min(2,1+.1*QB.combo).toFixed(1)}</span></div><div class="card pop ex"><div class="mut">${q.reg} · Question ${q.n}</div><div class="qs">${q.q}</div>${q.o.map((o,j)=>`<div class="opt" role="button" tabindex="0" onclick="qbPick(${j})"><b>${'ABCD'[j]}.</b> ${o}</div>`).join('')}</div><div id="fb"></div>`)}
 function qbPick(j){if(QB.done)return;QB.done=true;const q=QB.Q[QB.i],ok=j===q.ok;
   document.querySelectorAll('.opt').forEach((b,k)=>{if(k===q.ok)b.classList.add('ok');else if(k===j)b.classList.add('ko')});
   let xp=2;if(ok){QB.combo++;QB.good++;xp=Math.round(15*Math.min(2,1+.1*(QB.combo-1)))}else QB.combo=0;
   const g=G();g.s.rv++;g.s.mc=Math.max(g.s.mc,QB.combo);streakBump();X().qs[q.id]=ok?1:0;P.xp+=xp;P.xp_semaine+=xp;QB.xp+=xp;save();bar();
   document.getElementById('fb').innerHTML=`<div class="card pop"><b class="${ok?'':'err'}">${ok?'Juste !':'Pas tout à fait.'}</b> <span class="hl">+${xp} XP</span><br><button class="btn" onclick="qbNext()">${QB.i+1<QB.Q.length?'Suivant':'Voir mon score'}</button></div>`}
 function qbNext(){QB.i++;QB.i<QB.Q.length?qbView():qbEnd()}
-function qbEnd(){const pc=Math.round(QB.good/QB.Q.length*100),x=X();x.qh.push({s:pc,t:Date.now()});if(x.qh.length>30)x.qh.shift();save();
-  R(`<h1>Série terminée</h1><div class="card pop"><p><span class="sc" style="background:${col(pc)}">${pc}%</span> ${QB.good}/${QB.Q.length} · <span class="hl">+${QB.xp} XP</span></p>${qbStats()}<button class="btn" onclick="qbStart()">Rejouer</button><button class="btn alt" onclick="qbSetup()">Chapitres</button><button class="btn alt" onclick="home()">Accueil</button></div>`)}
+function qbEnd(){const pc=Math.round(QB.good/QB.Q.length*100),x=X(),au=QB.au,L=au?(x.ah||(x.ah=[])):x.qh;L.push({s:pc,t:Date.now()});if(L.length>30)L.shift();save();
+  R(`<h1>Série terminée</h1><div class="card pop"><p><span class="sc" style="background:${col(pc)}">${pc}%</span> ${QB.good}/${QB.Q.length} · <span class="hl">+${QB.xp} XP</span></p>${qbStats(L)}<button class="btn" onclick="${au?'auStart':'qbStart'}()">Rejouer</button><button class="btn alt" onclick="${au?'auSetup':'qbSetup'}()">${au?'Thèmes':'Chapitres'}</button><button class="btn alt" onclick="xexp()">Accueil</button></div>`)}
+// ---- Automatismes (recueil de Première, content/automatismes.json) : séries de 10 QCM par thème, même moteur que les QCM Bac
+const xexp=()=>{home();document.getElementById('xe')?.scrollIntoView?.()};
+const auCnt=()=>{const m={};AU.forEach(q=>m[q.c]=(m[q.c]||0)+1);return m};
+const aupref=()=>{const x=X();return x.ap||(x.ap={off:[]})}; // thèmes décochés (un nouveau thème est donc coché par défaut)
+const auCard=()=>`<div class="card ch qb au"><div><span class="qbt">AUTOMATISMES</span><span class="qbs">Recueil de Première</span></div><div class="mut">${AU.length} questions · choisis tes thèmes</div><div class="st">${qbStats(X().ah||[])}</div><div class="acts"><button class="btn qbgo" onclick="auSetup()">S'entraîner →</button></div></div>`;
+function auPref(init){const pf=aupref(),els=[...document.querySelectorAll('.ac:not(:disabled)')],m=auCnt();if(!init&&els.length)pf.off=els.filter(e=>!e.checked).map(e=>e.value);
+  const n=AU.filter(q=>!pf.off.includes(q.c)).length;document.getElementById('an').textContent=n+' question'+(n>1?'s':'')+' disponible'+(n>1?'s':'');document.getElementById('ago').disabled=!n;
+  [...new Set(AUT.map(t=>t.w))].forEach(w=>{const e=document.getElementById('aw'+w);if(e)e.checked=AUT.filter(t=>t.w===w&&m[t.c]).every(t=>!pf.off.includes(t.c))});if(!init)save()}
+function auW(w,v){document.querySelectorAll('.ac:not(:disabled)').forEach(e=>{if(AUT.find(t=>t.c===e.value).w===w)e.checked=v});auPref()}
+function auSetup(){const m=auCnt(),pf=aupref(),box=t=>`<label class="chk${m[t.c]?'':' off'}"><input type="checkbox" class="ac" value="${t.c}" ${pf.off.includes(t.c)?'':'checked'} ${m[t.c]?'':'disabled'} onchange="auPref()"> <span><b>${t.k||t.c}</b> · ${t.t} <span class="mut">(${m[t.c]||'bientôt'})</span></span></label>`;
+  R(`<button class="btn alt" onclick="xexp()">← Retour</button><h2>Automatismes</h2><p class="mut">Questions courtes du recueil d'automatismes. Coche les thèmes à réviser, tes choix sont mémorisés.</p>${qbStats(X().ah||[])}
+${[...new Set(AUT.map(t=>t.w))].map(w=>`<div class="card"><label class="chk"><input type="checkbox" id="aw${w}" onchange="auW(${w},this.checked)"> <span><b>Semaine ${w}</b> <span class="mut">(toute la semaine)</span></span></label>${AUT.filter(t=>t.w===w).map(box).join('')}</div>`).join('')}<div class="row"><span class="mut" id="an"></span><button class="btn" id="ago" onclick="auStart()">Lancer une série de 10</button></div>`);auPref(1)}
+function auStart(){const pf=aupref(),qs=X().qs,rk=q=>q.id in qs?(qs[q.id]?2:1):0,pool=AU.filter(q=>!pf.off.includes(q.c));if(!pool.length)return;
+  QB={Q:shuf(pool).sort((a,b)=>rk(a)-rk(b)).slice(0,10),i:0,good:0,xp:0,combo:0,done:false,au:1};qbView()}
 // exos
 function exoRows(){const ex=X().ex;return EXOS.filter(e=>!xfil||e.ch.includes(xfil)).map(e=>{const r=ex[e.id],st=r?`<span class="xs s${r.n}">${['Pas réussi','Presque','Réussi'][r.n]} · ${dfr(r.d)}</span>`:'<span class="xs">À faire</span>';
   return `<button class="xrow" onclick="exo('${e.id}')"><span class="xt"><span><b>${e.reg} · Exo ${e.n}</b> <span class="mut">${e.pts} pts</span></span><span class="mut xr">${e.r}</span><span class="chips">${e.ch.map(c=>`<i>${c}</i>`).join('')}</span></span>${st}</button>`}).join('')||'<div class="mut">Aucun exercice pour ce chapitre.</div>'}
