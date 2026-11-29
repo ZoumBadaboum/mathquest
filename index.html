@@ -54,7 +54,7 @@ body{font-family:'Bricolage Grotesque',system-ui,sans-serif;color:var(--ink);bac
 .card.qb{background:linear-gradient(135deg,#ff5a1f,#ff2e63);color:#fff}.qbt{display:block;font-size:1.55rem;font-weight:800;letter-spacing:.5px;line-height:1.1}.qbs{display:block;font-size:.95rem;font-weight:600;opacity:.95;margin-top:2px}.qb .btn.qbgo{font-size:1.05rem;padding:12px 6px}.qb .mut{color:#fff;opacity:.92}.qb .btn{background:#fff;color:#c43c00}.card.qb.au{background:linear-gradient(135deg,#2b6fd6,#7c3aed)}.qb.au .btn{color:#4a2fc4}
 .ex table,.opt table{border-collapse:collapse;display:block;overflow-x:auto}.ex th,.ex td,.opt th,.opt td{border:1px solid var(--grid);padding:4px 8px;text-align:center}
 .ex blockquote{border-left:4px dashed var(--blue);margin:8px 0;padding:2px 12px;color:var(--mut)}.ex pre{overflow-x:auto;background:var(--bg);padding:8px;border-radius:8px}.ex h5{margin:14px 0 4px}.qs{font-size:1.05rem;margin:6px 0 12px}
-.fig{margin:12px 0;text-align:center;overflow-x:auto}.fig svg{max-width:100%;height:auto;display:inline-block}.fig text{fill:var(--ink);font:14px 'Bricolage Grotesque',system-ui,sans-serif}.fig .tk{fill:var(--mut);font-size:13px}.fig .lt{font-style:italic;font-weight:600}
+.fig{margin:12px 0;text-align:center;overflow-x:auto}.fig svg{max-width:100%;height:auto;display:inline-block}.fig text{fill:var(--ink);font:14px 'Bricolage Grotesque',system-ui,sans-serif}.fig .tk{fill:var(--mut);font-size:13px}.fig .lt{font-style:italic;font-weight:600}.fig .pl{font-style:normal;font-weight:600}.fig figcaption{font-size:.85rem;color:var(--mut);margin-top:2px}.figs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;margin:10px 0}.figs .fig{margin:4px 0}.tb2{width:auto;margin:4px auto;display:table}.tb2 td{border:1px solid var(--mut);padding:5px 10px;text-align:center}.tb2 tr td:first-child{font-weight:700}
 .corr{margin:10px 0}.cb{background:var(--grid);border-radius:10px;padding:4px 12px;margin-top:8px}
 .chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.chips i{font-style:normal;font-size:.72rem;background:var(--grid);padding:1px 7px;border-radius:10px}
 .xrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;border-top:1px solid var(--grid);padding:10px 4px;cursor:pointer}
@@ -72,7 +72,7 @@ input{font:inherit;padding:10px;border:2px solid var(--ink);border-radius:10px;b
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}.mut{color:var(--mut);font-size:.9rem}
 .bar{height:12px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--card)}.bar i{display:block;height:100%;background:var(--hl)}
 .opt{display:block;width:100%;text-align:left;font:inherit;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:12px;margin:8px 0;cursor:pointer}
-.opt.ok{background:var(--ok);color:#fff}.opt.ko{background:var(--ko);color:#fff}
+.opt.ok{background:var(--ok);color:#fff}.opt.ko{background:var(--ko);color:#fff}.opt.sel{outline:3px solid var(--blue);outline-offset:-3px;background:var(--grid)}.mq{background:rgba(224,161,0,.2);border:2px solid #e0a100;border-radius:10px;padding:8px 10px;margin:10px 0;font-weight:700}
 .q{font-size:1.15rem;font-weight:600;margin:6px 0 12px}.flip{cursor:pointer;min-height:140px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.15rem}
 .sc{color:#fff;padding:1px 8px;border-radius:6px;font-weight:700}.hl{background:var(--hl);color:#1c2340;padding:1px 6px;border-radius:4px;font-weight:700}.err{color:var(--ko);font-weight:600}
 td,th{padding:6px;text-align:left}table{width:100%;border-collapse:collapse}tr.me{background:var(--hl);color:#1c2340}
@@ -84,7 +84,7 @@ td,th{padding:6px;text-align:left}table{width:100%;border-collapse:collapse}tr.m
 // ====== À REMPLIR : Supabase > Project Settings > API ======
 const SB={url:"https://djgbptxrgzjmvozilpou.supabase.co",key:"sb_publishable_n0T6saUF3tmygA3u2a-1OQ_6G-imFxD"}; // ex: url:"https://xxxx.supabase.co", key:"clé anon public"
 // ===========================================================
-const VERSION='1.12.14 · 29/11/2026',MASTER=3; // MASTER = niveau de boîte à atteindre pour qu'une carte soit maîtrisée
+const VERSION='1.13.1 · 29/11/2026',MASTER=3; // MASTER = niveau de boîte à atteindre pour qu'une carte soit maîtrisée
 const A=document.getElementById('app'),day=()=>Math.floor(Date.now()/864e5);
 const wk=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toISOString().slice(0,10)};
 const lvl=x=>Math.floor(Math.sqrt(x/50))+1,need=l=>50*(l-1)*(l-1);
@@ -226,13 +226,19 @@ function qbSetup(){const m=qchs(),pf=qpref(),g2=N2CH.filter(c=>m[c]),g1=Object.k
 <div class="card"><b>Première</b>${g1.map(box).join('')}<p class="mut" style="margin:8px 0 0">Seules ${QCM.filter(q=>q.ch.some(c=>!N2CH.includes(c))).length} questions des annales touchent la Première (dont ${QCM.filter(q=>!q.n2).length} vraiment hors niveau 2nde) : le gros de la Première se travaille dans les exos.</p></div><div class="row"><span class="mut" id="qn"></span><button class="btn" id="qgo" onclick="qbStart()">Lancer une série de 10</button></div>`);qbPref(1)}
 function qbStart(){const pf=qpref(),qs=X().qs,rk=q=>q.id in qs?(qs[q.id]?2:1):0,pool=QCM.filter(q=>q.ch.some(c=>pf.ch.includes(c)));if(!pool.length)return;
   QB={Q:shuf(pool).sort((a,b)=>rk(a)-rk(b)).slice(0,10),i:0,good:0,xp:0,combo:0,done:false};qbView()}
+const auFig=q=>q.f?`<div class="figs">${q.f.map(x=>x.tb?`<table class="tb2">${x.tb.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`:`<figure class="fig" role="img" aria-label="${esc(x.fa||q.fa||'Figure')}">${fig(x)}${x.cap?`<figcaption>${x.cap}</figcaption>`:''}</figure>`).join('')}</div>`:'';
 function qbView(){const q=QB.Q[QB.i];QB.done=false;
-  R(`<div class="row"><button class="btn alt" onclick="xexp()">Quitter</button><span class="mut">${QB.i+1}/${QB.Q.length} · série ×${Math.min(2,1+.1*QB.combo).toFixed(1)}</span></div><div class="card pop ex"><div class="mut">${q.reg} · Question ${q.n}</div><div class="qs">${q.q}</div>${q.o.map((o,j)=>`<div class="opt" role="button" tabindex="0" onclick="qbPick(${j})"><b>${'ABCD'[j]}.</b> ${o}</div>`).join('')}</div><div id="fb"></div>`)}
-function qbPick(j){if(QB.done)return;QB.done=true;const q=QB.Q[QB.i],ok=j===q.ok;
-  document.querySelectorAll('.opt').forEach((b,k)=>{if(k===q.ok)b.classList.add('ok');else if(k===j)b.classList.add('ko')});
-  let xp=2;if(ok){QB.combo++;QB.good++;xp=Math.round(15*Math.min(2,1+.1*(QB.combo-1)))}else QB.combo=0;
+  R(`<div class="row"><button class="btn alt" onclick="xexp()">Quitter</button><span class="mut">${QB.i+1}/${QB.Q.length} · série ×${Math.min(2,1+.1*QB.combo).toFixed(1)}</span></div><div class="card pop ex"><div class="mut">${q.reg} · Question ${q.n}</div><div class="qs">${q.q}</div>${auFig(q)}${Array.isArray(q.ok)?`<div class="mq">⚠ Attention : cette question a ${q.ok.length} bonnes réponses. Coche-les toutes, puis valide.</div>`:''}${q.o.map((o,j)=>`<div class="opt" role="button" tabindex="0" onclick="${Array.isArray(q.ok)?'qbTog':'qbPick'}(${j})"><b>${'ABCD'[j]}.</b> ${o}</div>`).join('')}${Array.isArray(q.ok)?`<button class="btn" id="qv" disabled onclick="qbVal()">Valider mes ${q.ok.length} réponses</button>`:''}</div><div id="fb"></div>`)}
+function qbPick(j){if(QB.done)return;const q=QB.Q[QB.i];QB.done=true;
+  document.querySelectorAll('.opt').forEach((b,k)=>{if(k===q.ok)b.classList.add('ok');else if(k===j)b.classList.add('ko')});qbRes(j===q.ok)}
+// question à plusieurs bonnes réponses : on coche (qbTog) puis on valide (qbVal) ; juste seulement si l'ensemble coché est exactement le bon
+function qbTog(j){if(QB.done)return;const q=QB.Q[QB.i];document.querySelectorAll('.opt')[j].classList.toggle('sel');document.getElementById('qv').disabled=document.querySelectorAll('.opt.sel').length!==q.ok.length}
+function qbVal(){if(QB.done)return;const q=QB.Q[QB.i],sel=[...document.querySelectorAll('.opt')].flatMap((b,k)=>b.classList.contains('sel')?[k]:[]);if(sel.length!==q.ok.length)return;QB.done=true;
+  const ok=sel.every(k=>q.ok.includes(k));document.getElementById('qv').disabled=true;
+  document.querySelectorAll('.opt').forEach((b,k)=>{b.classList.remove('sel');if(q.ok.includes(k))b.classList.add('ok');else if(sel.includes(k))b.classList.add('ko')});qbRes(ok,q.ok.map(k=>'ABCD'[k]).join(' et '))}
+function qbRes(ok,bonnes){const q=QB.Q[QB.i];let xp=2;if(ok){QB.combo++;QB.good++;xp=Math.round(15*Math.min(2,1+.1*(QB.combo-1)))}else QB.combo=0;
   const g=G();g.s.rv++;g.s.mc=Math.max(g.s.mc,QB.combo);streakBump();X().qs[q.id]=ok?1:0;P.xp+=xp;P.xp_semaine+=xp;QB.xp+=xp;save();bar();
-  document.getElementById('fb').innerHTML=`<div class="card pop"><b class="${ok?'':'err'}">${ok?'Juste !':'Pas tout à fait.'}</b> <span class="hl">+${xp} XP</span><br><button class="btn" onclick="qbNext()">${QB.i+1<QB.Q.length?'Suivant':'Voir mon score'}</button></div>`}
+  document.getElementById('fb').innerHTML=`<div class="card pop"><b class="${ok?'':'err'}">${ok?'Juste !':'Pas tout à fait.'}</b> <span class="hl">+${xp} XP</span>${bonnes&&!ok?`<br>Les bonnes réponses étaient ${bonnes}.`:''}<br><button class="btn" onclick="qbNext()">${QB.i+1<QB.Q.length?'Suivant':'Voir mon score'}</button></div>`}
 function qbNext(){QB.i++;QB.i<QB.Q.length?qbView():qbEnd()}
 function qbEnd(){const pc=Math.round(QB.good/QB.Q.length*100),x=X(),au=QB.au,L=au?(x.ah||(x.ah=[])):x.qh;L.push({s:pc,t:Date.now()});if(L.length>30)L.shift();save();
   R(`<h1>Série terminée</h1><div class="card pop"><p><span class="sc" style="background:${col(pc)}">${pc}%</span> ${QB.good}/${QB.Q.length} · <span class="hl">+${QB.xp} XP</span></p>${qbStats(L)}<button class="btn" onclick="${au?'auStart':'qbStart'}()">Rejouer</button><button class="btn alt" onclick="${au?'auSetup':'qbSetup'}()">${au?'Thèmes':'Chapitres'}</button><button class="btn alt" onclick="xexp()">Accueil</button></div>`)}
@@ -324,35 +330,36 @@ function pchip(p){ // courbe lisse monotone par morceaux : les extrema donnés r
   return p.slice(0,-1).map((q,i)=>[[q[0]+h[i]/3,q[1]+m[i]*h[i]/3],[p[i+1][0]-h[i]/3,p[i+1][1]-m[i+1]*h[i]/3],p[i+1]])}
 function fig(s){
   const id='fc'+figN++,[x0,x1,y0,y1]=s.ax,[sx,sy]=s.s||[1,1],[gx,gy]=s.g||[sx,sy],[lx,ly]=s.lab||[1,1],ax=s.axes!==0,dx=x1-x0,dy=y1-y0;
-  const ml=ax?36:8,mr=ax?18:8,mt=ax?(s.yl?28:14):8,mb=ax?(s.xl?42:26):8;
-  let pw=430,ph=s.h||290;if(s.o){const u=Math.min(430/dx,(s.h||400)/dy,64);pw=dx*u;ph=dy*u}
+  const ml=s.ml??(ax?36:8),mr=ax?18:8,mt=ax?(s.yl?28:14):8,mb=ax?(s.xl?42:26):8,nx=s.nx,ny=s.ny,PW=s.w||430;
+  let pw=PW,ph=s.h||290;if(s.o){const u=Math.min(PW/dx,(s.h||400)/dy,64);pw=dx*u;ph=dy*u}
   const W=ml+pw+mr,H=mt+ph+mb,X=x=>ml+(x-x0)*pw/dx,Y=y=>mt+(y1-y)*ph/dy,f=v=>+v.toFixed(2),pt=q=>f(X(q[0]))+' '+f(Y(q[1]));
   const ay=Math.min(Math.max(0,y0),y1),axx=Math.min(Math.max(0,x0),x1),g=[],mj=[],t=[],e=[],lb=[];
   if(ax){
-    for(let i=Math.ceil(x0/gx-1e-9);i*gx<=x1+1e-9;i++){const v=i*gx,m=Math.abs(v/sx-Math.round(v/sx))<1e-6;(m?mj:g).push(`M${f(X(v))} ${mt}V${mt+ph}`)}
-    for(let i=Math.ceil(y0/gy-1e-9);i*gy<=y1+1e-9;i++){const v=i*gy,m=Math.abs(v/sy-Math.round(v/sy))<1e-6;(m?mj:g).push(`M${ml} ${f(Y(v))}H${ml+pw}`)}
+    if(!nx)for(let i=Math.ceil(x0/gx-1e-9);i*gx<=x1+1e-9;i++){const v=i*gx,m=Math.abs(v/sx-Math.round(v/sx))<1e-6;(m?mj:g).push(`M${f(X(v))} ${mt}V${mt+ph}`)}
+    if(!ny)for(let i=Math.ceil(y0/gy-1e-9);i*gy<=y1+1e-9;i++){const v=i*gy,m=Math.abs(v/sy-Math.round(v/sy))<1e-6;(m?mj:g).push(`M${ml} ${f(Y(v))}H${ml+pw}`)}
     t.push(`<path d="${g.join('')}" stroke="var(--grid)" stroke-width="1" fill="none"/><path d="${mj.join('')}" stroke="var(--mut)" stroke-opacity=".3" stroke-width="1" fill="none"/>`);
     const xa=Y(ay),ya=X(axx);
-    t.push(`<g stroke="var(--ink)" stroke-width="1.8" fill="none"><path d="M${ml} ${f(xa)}H${f(ml+pw+9)}M${f(ya)} ${mt+ph}V${f(mt-9)}"/></g><g fill="var(--ink)"><path d="M${f(ml+pw+10)} ${f(xa)}l-9 -4v8zM${f(ya)} ${f(mt-10)}l-4 9h8z"/></g>`);
-    for(let i=Math.ceil(x0/sx-1e-9);i*sx<=x1+1e-9;i++){const v=i*sx;t.push(`<path d="M${f(X(v))} ${f(xa-3)}v6" stroke="var(--ink)"/>`);
-      if(i%lx===0&&!(v===0&&axx===0&&ay===0))lb.push(`<text class="tk" x="${f(X(v))}" y="${f(xa+16)}" text-anchor="middle">${fnum(v)}</text>`)}
-    for(let i=Math.ceil(y0/sy-1e-9);i*sy<=y1+1e-9;i++){const v=i*sy;t.push(`<path d="M${f(ya-3)} ${f(Y(v))}h6" stroke="var(--ink)"/>`);
-      if(i%ly===0&&!(v===0&&axx===0&&ay===0))lb.push(`<text class="tk" x="${f(ya-7)}" y="${f(Y(v)+4)}" text-anchor="end">${fnum(v)}</text>`)}
-    if(axx===0&&ay===0)lb.push(`<text class="tk" x="${f(ya-7)}" y="${f(xa+16)}" text-anchor="end">0</text>`);
+    t.push(`<g stroke="var(--ink)" stroke-width="1.8" fill="none"><path d="M${ml} ${f(xa)}H${f(ml+pw+9)}${ny?'':`M${f(ya)} ${mt+ph}V${f(mt-9)}`}"/></g><g fill="var(--ink)"><path d="M${f(ml+pw+10)} ${f(xa)}l-9 -4v8z${ny?'':`M${f(ya)} ${f(mt-10)}l-4 9h8z`}"/></g>`);
+    if(!nx)for(let i=Math.ceil(x0/sx-1e-9);i*sx<=x1+1e-9;i++){const v=i*sx;t.push(`<path d="M${f(X(v))} ${f(xa-3)}v6" stroke="var(--ink)"/>`);
+      if(s.xt!==0&&i%lx===0&&!(v===0&&axx===0&&ay===0))lb.push(`<text class="tk" x="${f(X(v))}" y="${f(xa+16)}" text-anchor="middle">${fnum(v)}</text>`)}
+    if(!ny)for(let i=Math.ceil(y0/sy-1e-9);i*sy<=y1+1e-9;i++){const v=i*sy;t.push(`<path d="M${f(ya-3)} ${f(Y(v))}h6" stroke="var(--ink)"/>`);
+      if(s.yt!==0&&i%ly===0&&!(v===0&&axx===0&&ay===0))lb.push(`<text class="tk" x="${f(ya-7)}" y="${f(Y(v)+4)}" text-anchor="end">${fnum(v)}</text>`)}
+    if(axx===0&&ay===0&&!nx&&!ny&&s.xt!==0&&s.yt!==0)lb.push(`<text class="tk" x="${f(ya-7)}" y="${f(xa+16)}" text-anchor="end">0</text>`);
     if(s.xl)lb.push(`<text x="${f(ml+pw/2)}" y="${H-6}" text-anchor="middle">${esc(s.xl)}</text>`);
     if(s.yl)lb.push(`<text x="${f(ya+8)}" y="12">${esc(s.yl)}</text>`)}
-  const lab=(q,tx,d,c)=>{const o=FD[d||'ne'];lb.push(`<text class="lt" x="${f(X(q[0])+o[0])}" y="${f(Y(q[1])+o[1])}" text-anchor="${o[2]}" fill="${fcol(c)}">${ftx(tx)}</text>`)};
-  const sw=(k,w,fl)=>`stroke="${fcol(k)}" stroke-width="${w||2.4}" ${fl?`fill="${fcol(fl)}" fill-opacity=".35"`:'fill="none"'} stroke-linecap="round" stroke-linejoin="round"`;
+  if(s.t)lb.push(`<text class="lt" x="${ml+6}" y="${mt+16}">${ftx(s.t)}</text>`);
+  const lab=(q,tx,d,c,cl,sz)=>{const o=FD[d||'ne'];lb.push(`<text class="${cl||'lt'}"${sz?` style="font-size:${sz}px"`:''} x="${f(X(q[0])+o[0])}" y="${f(Y(q[1])+o[1])}" text-anchor="${o[2]}" fill="${fcol(c)}">${ftx(tx)}</text>`)};
+  const sw=(k,w,fl,fo)=>`stroke="${fcol(k)}" stroke-width="${w||2.4}" ${fl?`fill="${fcol(fl)}" fill-opacity="${fo??.35}"`:'fill="none"'} stroke-linecap="round" stroke-linejoin="round"`;
   (s.d||[]).forEach(o=>{
     if(o.k==='C'){const q=o.p.slice().sort((a,b)=>a[0]-b[0]);e.push(`<path d="M${pt(q[0])}${pchip(q).map(b=>'C'+b.map(pt).join(' ')).join('')}" ${sw(o.c,o.w)}/>`)}
     else if(o.k==='L'){const[a,b]=o.p,k=1e3,u=[a[0]-k*(b[0]-a[0]),a[1]-k*(b[1]-a[1])],v=[a[0]+k*(b[0]-a[0]),a[1]+k*(b[1]-a[1])];e.push(`<path d="M${pt(u)}L${pt(v)}" ${sw(o.c,o.w)}${o.dash?' stroke-dasharray="6 4"':''}/>`)}
     else if(o.k==='V')e.push(`<path d="M${f(X(o.x))} ${mt}V${mt+ph}" ${sw(o.c,o.w)}/>`);
     else if(o.k==='H')e.push(`<path d="M${ml} ${f(Y(o.y))}H${ml+pw}" ${sw(o.c,o.w)}/>`);
     else if(o.k==='P'||o.k==='A'){let q=o.p;if(o.k==='A'){q=[];for(let a=o.a[0];a<=o.a[1]+1e-9;a+=2)q.push([o.c[0]+o.r*Math.cos(a*Math.PI/180),o.c[1]+o.r*Math.sin(a*Math.PI/180)]);if(o.sec)q.unshift(o.c);if(o.sec||o.f)o.z=1}
-      e.push(`<path d="M${q.map(pt).join('L')}${o.z?'Z':''}" ${sw(o.col||o.c,o.w,o.f)}/>`)}
+      e.push(`<path d="M${q.map(pt).join('L')}${o.z?'Z':''}" ${sw(o.col||o.c,o.w,o.f,o.fo)}/>`)}
     else if(o.k==='O')e.push(`<ellipse cx="${f(X(o.c[0]))}" cy="${f(Y(o.c[1]))}" rx="${f(o.r*pw/dx)}" ry="${f(o.r*ph/dy)}" ${sw(o.col,o.w)}/>`);
-    else if(o.k==='M'){const[a,b]=[X(o.p[0]),Y(o.p[1])];lb.push(o.m==='x'?`<path d="M${f(a-4.5)} ${f(b-4.5)}l9 9m0 -9l-9 9" stroke="${fcol(o.c)}" stroke-width="2"/>`:`<circle cx="${f(a)}" cy="${f(b)}" r="3.4" fill="${fcol(o.c)}"/>`);if(o.t)lab(o.p,o.t,o.d,o.c)}
-    else if(o.k==='T')lab(o.p,o.t,o.d,o.c)});
+    else if(o.k==='M'){const[a,b]=[X(o.p[0]),Y(o.p[1])];lb.push(o.m==='x'?`<path d="M${f(a-4.5)} ${f(b-4.5)}l9 9m0 -9l-9 9" stroke="${fcol(o.c)}" stroke-width="2"/>`:`<circle cx="${f(a)}" cy="${f(b)}" r="${o.r||3.4}" fill="${fcol(o.c)}"/>`);if(o.t)lab(o.p,o.t,o.d,o.c)}
+    else if(o.k==='T')lab(o.p,o.t,o.d,o.c,o.cl,o.sz)});
   return `<svg viewBox="0 0 ${f(W)} ${f(H)}" width="${f(W)}" aria-hidden="true">${t.join('')}<clipPath id="${id}"><rect x="${ml}" y="${mt}" width="${f(pw)}" height="${f(ph)}"/></clipPath><g clip-path="url(#${id})">${e.join('')}</g>${lb.join('')}</svg>`}
 // remplace chaque bloc « [Description du graphique] » par la figure dessinée (la description reste dans aria-label) ; sans figure connue, le texte est conservé
 const FRX=/<blockquote>\s*<p><strong>\[Description[^\]]*\]<\/strong>[\s\S]*?<\/blockquote>/g;
