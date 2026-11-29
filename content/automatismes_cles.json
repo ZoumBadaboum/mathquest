@@ -1,5 +1,5 @@
 {
-  "_note": "Bonnes réponses du recueil d'automatismes (absentes du .md source), par POSITION de la proposition (a = 1re). Calculées et vérifiées par programme. Volontairement absentes : les questions qui dépendent d'une figure (F1, S1, S2.2, F3.3, S3, F4, S4, P2-S4.3/.4) et P2-S2.3 (deux propositions égales : 0,375 = 3/8).",
+  "_note": "Bonnes réponses du recueil d'automatismes (absentes du .md source), par POSITION de la proposition (a = 1re). Calculées et vérifiées par programme. Volontairement absentes : les questions qui dépendent d'une figure (F1, S1, S2.2, F3.3, S3, F4, S4, P2-S4.3/.4) P2-S2.3 est à DEUX bonnes réponses (a et c : 0,375 = 3/8, clé « ac »).",
   "cles": {
     "C1.1": "a", "C1.2": "a", "C1.3": "d", "C1.4": "d", "C1.5": "d",
     "PP1.1": "a", "PP1.2": "a", "PP1.3": "c", "PP1.4": "d", "PP1.5": "a",
@@ -8,7 +8,7 @@
     "F2.1": "b", "F2.2": "b", "F2.3": "b", "F2.4": "c", "F2.5": "b",
     "S2.1": "b", "S2.3": "b", "S2.4": "b", "S2.5": "c", "S2.6": "d",
     "PP2.1": "c", "PP2.2": "c", "PP2.3": "c", "PP2.4": "b", "PP2.5": "d",
-    "P2-S2.1": "c", "P2-S2.2": "b", "P2-S2.4": "d", "P2-S2.5": "b",
+    "P2-S2.1": "c", "P2-S2.2": "b", "P2-S2.3": "ac", "P2-S2.4": "d", "P2-S2.5": "b",
     "C3.1": "c", "C3.2": "d", "C3.3": "b", "C3.4": "d", "C3.5": "c",
     "F3.1": "c", "F3.2": "b", "F3.4": "d", "F3.5": "c",
     "E2.1": "b", "E2.2": "d", "E2.3": "b", "E2.4": "a", "E2.5": "c",
