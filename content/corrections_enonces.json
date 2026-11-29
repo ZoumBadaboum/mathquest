@@ -1,0 +1,9 @@
+{
+ "_note": "Corrections d'erreurs dans les énoncés d'origine : id d'exo -> liste de [ancien texte, nouveau texte].",
+ "B5e1": [
+  [
+   "5\\,000 \\times 0,96^3 \\approx 4\\,866 \\qquad 5\\,000 \\times 0,96^8 \\approx 3\\,668 \\qquad 5\\,000 \\times 0,96^{15} \\approx 2\\,981",
+   "5\\,500 \\times 0,96^3 \\approx 4\\,866 \\qquad 5\\,500 \\times 0,96^8 \\approx 3\\,968 \\qquad 5\\,500 \\times 0,96^{15} \\approx 2\\,981"
+  ]
+ ]
+}
