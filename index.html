@@ -86,7 +86,7 @@ td,th{padding:6px;text-align:left}table{width:100%;border-collapse:collapse}tr.m
 // ====== À REMPLIR : Supabase > Project Settings > API ======
 const SB={url:"https://djgbptxrgzjmvozilpou.supabase.co",key:"sb_publishable_n0T6saUF3tmygA3u2a-1OQ_6G-imFxD"}; // ex: url:"https://xxxx.supabase.co", key:"clé anon public"
 // ===========================================================
-const VERSION='1.14.0 · 30/11/2026',MASTER=3; // MASTER = niveau de boîte à atteindre pour qu'une carte soit maîtrisée
+const VERSION='1.15.0 · 30/11/2026',MASTER=3; // MASTER = niveau de boîte à atteindre pour qu'une carte soit maîtrisée
 const A=document.getElementById('app'),day=()=>Math.floor(Date.now()/864e5);
 const wk=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toISOString().slice(0,10)};
 const lvl=x=>Math.floor(Math.sqrt(x/50))+1,need=l=>50*(l-1)*(l-1);
@@ -95,15 +95,21 @@ const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1
 const norm=s=>s.toLowerCase().replace(/\s|\\/g,'').replace(/π/g,'pi').replace(/[−–]/g,'-').replace(/²/g,'^2').replace(/[×·]/g,'*').replace(/δ/g,'delta');
 const esc=s=>s.replace(/[<>&"]/g,'');
 const R=(h,w)=>{A.className=w?'':'n';A.innerHTML=h;renderMathInElement(A,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})};
-let QCM=[],EXOS=[],AU=[],AUT=[],AUTO={},xfil='',QB={},nm=0,ev=false,P=null,packs=[],ALL=[],Q=[],qi=0,combo=0,gained=0,good=0,cur=null;
+let QCM=[],EXOS=[],AU=[],AUT=[],AUTO={},xfil='',QB={},nm=0,ev=false,P=null,packs=[],ALL=[],PK=[],CARDS=[],Q=[],qi=0,combo=0,gained=0,good=0,cur=null;
 
 async function api(path,m='GET',b,h={}){const r=await fetch(SB.url+'/rest/v1/'+path,{method:m,body:b&&JSON.stringify(b),headers:{apikey:SB.key,...(SB.key.startsWith('eyJ')?{Authorization:'Bearer '+SB.key}:{}),'Content-Type':'application/json',...h}});if(!r.ok)throw new Error(r.status+' '+await r.text());return r.status===204?null:r.json().catch(()=>null)}
 const rpc=(f,b)=>api('rpc/'+f,'POST',b);let TOK='';
 async function save(){try{if(SB.url){const r=await rpc('mq_save',{p_pseudo:P.pseudo,p_token:TOK,p_xp:Math.round(P.xp)||0,p_xp_semaine:Math.round(P.xp_semaine)||0,p_semaine:P.semaine,p_progression:P.progression});if(r&&r.ok===false&&r.err==='session')lost()}else localStorage['p_'+P.pseudo]=JSON.stringify(P)}catch{}}
 
+// ---- Niveaux : chaque chapitre a un champ "niv" ('p1' par défaut = 1ère, 'enib2a'). Le niveau du joueur est dans progression._g.niv (absent = 1ère).
+// packs / ALL = uniquement ce que voit le joueur connecté ; PK / CARDS = tout le contenu.
+const NIVS=[['p1','1ère'],['enib2a','ENIB 2A']];
+const niv=()=>{const v=P&&P.progression&&P.progression._g&&P.progression._g.niv;return NIVS.some(n=>n[0]===v)?v:'p1'};
+function applyNiv(){const n=niv();packs=PK.filter(p=>(p.niv||'p1')===n);ALL=CARDS.filter(c=>c.niv===n)}
+function setNiv(v){const g=G();if(g.niv!==v){g.niv=v;delete P.progression._s;applyNiv();save();bar()}shop()}
 async function boot(){
-  try{const idx=await (await fetch('content/index.json')).json();packs=await Promise.all(idx.map(f=>fetch('content/'+f).then(r=>r.json())))}catch{A.textContent='Contenu introuvable (content/index.json).';return}
-  ALL=packs.flatMap(p=>p.cartes.map(c=>({...c,ch:p.id,id:p.id+':'+c.id})));
+  try{const idx=await (await fetch('content/index.json')).json();PK=await Promise.all(idx.map(f=>fetch('content/'+f).then(r=>r.json())))}catch{A.textContent='Contenu introuvable (content/index.json).';return}
+  CARDS=PK.flatMap(p=>p.cartes.map(c=>({...c,ch:p.id,id:p.id+':'+c.id,niv:p.niv||'p1'})));applyNiv();
   [QCM,EXOS,FIG,AUTO]=await Promise.all(['qcm_bac.json','exos_bac.json','figures.json','automatismes.json'].map((f,i)=>fetch('content/'+f).then(r=>r.ok?r.json():i<2?[]:{}).catch(()=>i<2?[]:{})));
   [QCM,EXOS].forEach(L=>L.forEach(q=>q.ch=[...new Set(q.ch.map(c=>ALIAS[c]||c))]));figs(QCM,'q');figs(EXOS,'h');
   AUT=AUTO.themes||[];AU=(AUTO.q||[]).map(q=>{const t=AUT.find(x=>x.c===q.c)||{};return {...q,reg:'Semaine '+t.w+' · '+(t.k||q.c)+' – '+t.t}});
@@ -145,7 +151,7 @@ async function auth(reg,ps,pn){
   else{if(!row)return{ok:false,err:'inconnu'};if(row.pin&&row.pin!==h)return{ok:false,err:'pin'}}
   return{ok:true,player:row,token:''}}
 async function enter(r){
-  P=r.player;TOK=r.token||'';if(P.semaine!==wk()){P.semaine=wk();P.xp_semaine=0}
+  P=r.player;TOK=r.token||'';if(P.semaine!==wk()){P.semaine=wk();P.xp_semaine=0}applyNiv();
   localStorage.me=JSON.stringify(SB.url?{pseudo:P.pseudo,tok:TOK}:{pseudo:P.pseudo,pin:P.pin||''});await save();home()}
 function lost(){localStorage.removeItem('me');P=null;TOK='';bar();loginView('Session expirée, reconnecte-toi.')}
 function out(){if(SB.url&&TOK)rpc('mq_logout',{p_pseudo:P.pseudo,p_token:TOK}).catch(()=>{});localStorage.removeItem('me');P=null;TOK='';bar();loginView()}
@@ -159,9 +165,9 @@ function home(){touchDay();bar();const due=ALL.filter(c=>!P.progression[c.id]||P
   const S=P.progression._s,sv=S?`<div class="card"><b>Séance en cours</b> <span class="mut">${S.ev?'éval':'révision'} · ${Math.min(S.qi,S.ids.length)}/${S.ids.length}</span><br><button class="btn" onclick="resume()">Reprendre</button><button class="btn alt" onclick="delete P.progression._s;save();home()">Abandonner</button></div>`:'';
   R(`${sv}<div class="card"><span class="mut">${P.xp} XP</span>${stats('all')}</div>
   <div class="row"><h2>Flash cards</h2>${due?`<button class="btn" onclick="rev('all')">Révision du jour · ${due} à revoir</button>`:''}</div>
-  <div class="hs">${packs.map(p=>{const n=p.cartes.length;return `<div class="card ch"><b class="t">${p.titre}</b><div class="mut">${p.niveau} · ${mastered(p.id)}/${n} maîtrisées</div><div class="pr"><div class="bar"><i style="width:${prog(p.id)}%"></i></div><span>${prog(p.id)} %</span></div><div class="st">${stats(p.id)||'<div class="mut">Pas encore d\'éval</div>'}</div><div class="acts"><button class="btn alt" onclick="consult('${p.id}')">Consulter</button><button class="btn" onclick="rev('${p.id}')">Réviser</button><button class="btn alt" onclick="evalStart('${p.id}')">Éval</button></div></div>`}).join('')}</div>
-  <h2 id="xe">Exo express</h2>${AU.length||QCM.length?`<div class="hs">${AU.length?auCard():''}${QCM.length?qbCard():''}</div>`:'<div class="card lock">🔒 Section à venir</div>'}
-  <h2 id="xs">Exos types bac</h2>${exoSection()}
+  <div class="hs">${packs.map(p=>{const n=p.cartes.length;return `<div class="card ch"><b class="t">${p.titre}</b><div class="mut">${p.niveau} · ${mastered(p.id)}/${n} maîtrisées</div><div class="pr"><div class="bar"><i style="width:${prog(p.id)}%"></i></div><span>${prog(p.id)} %</span></div><div class="st">${stats(p.id)||'<div class="mut">Pas encore d\'éval</div>'}</div><div class="acts"><button class="btn alt" onclick="consult('${p.id}')">Consulter</button><button class="btn" onclick="rev('${p.id}')">Réviser</button><button class="btn alt" onclick="evalStart('${p.id}')">Éval</button></div></div>`}).join('')||'<div class="card lock">🔒 Les cours de ce niveau arrivent bientôt</div>'}</div>
+  ${niv()!=='p1'?'':`<h2 id="xe">Exo express</h2>${AU.length||QCM.length?`<div class="hs">${AU.length?auCard():''}${QCM.length?qbCard():''}</div>`:'<div class="card lock">🔒 Section à venir</div>'}
+  <h2 id="xs">Exos types bac</h2>${exoSection()}`}
   <footer>MathQuest v${VERSION} · <button class="lnk" onclick="legal()">Crédits et mentions légales</button></footer>`,1)}
 function legal(){R(`<button class="btn alt" onclick="home()">← Retour</button><h2>Crédits et mentions légales</h2><div class="card"><p><b>Éditeur :</b> ZoumB</p><p><b>Contenu des cours :</b> Merci à M. K pour les cours</p><p><b>Hébergement du site :</b> GitHub Pages (GitHub, Inc., San Francisco, États-Unis). <b>Base de données :</b> Supabase.</p><p><b>Données collectées :</b> uniquement ton pseudo, ton PIN (stocké haché), ton XP, tes scores et ta progression. Aucun nom, e-mail ni cookie publicitaire. Ton pseudo est mémorisé dans le stockage local de ton navigateur pour te reconnecter. N'utilise pas ton vrai nom.</p><p><b>Suppression :</b> pour effacer ton compte, contacte l'éditeur.</p></div>`)}
 // ---- Succès, rubis, avatar, boutique (données dans progression._g)
@@ -226,7 +232,8 @@ const ITEMS=[
 function avatar(av,sz){const it=k=>ITEMS.find(i=>i.id===av[k])||{};
   return `<svg class="av" width="${sz}" height="${sz}" viewBox="0 0 100 100" aria-hidden="true">${it('bg').s||''}${it('ha').b||''}<circle cx="50" cy="54" r="30" fill="#ffd9b3"/><path d="M50 52v8h-5" stroke="#b9774a" stroke-width="2.5" fill="none" stroke-linecap="round"/>${it('ey').s||''}${it('mo').s||''}${it('ha').f||''}${it('gl').s||''}${it('ht').s||''}</svg>`}
 let pmsg='',sh='mo';const SL=[['mo','Bouche'],['ey','Yeux'],['ha','Cheveux'],['gl','Lunettes'],['ht','Chapeau'],['bg','Fond']];
-function shop(k){if(k)sh=k;const g=G(),pm=pmsg;pmsg='';R(`<div class="row"><h2>Avatar</h2><span class="rub">${rb()} ${g.ru}</span></div><div class="row"><button class="btn alt" onclick="home()">← Retour</button><span class="rt"><input id="pc" class="promo" placeholder="REDEEM CODE" autocomplete="off" aria-label="Code promo" onkeydown="if(event.key==='Enter')promo()"><button class="btn alt" onclick="succ()">Succès</button></span></div>${pm?`<p class="mut">${pm}</p>`:''}
+function shop(k){if(k)sh=k;const g=G(),pm=pmsg;pmsg='';R(`<div class="row"><h2>Profil</h2><span class="rub">${rb()} ${g.ru}</span></div><div class="row"><button class="btn alt" onclick="home()">← Retour</button><span class="rt"><input id="pc" class="promo" placeholder="REDEEM CODE" autocomplete="off" aria-label="Code promo" onkeydown="if(event.key==='Enter')promo()"><button class="btn alt" onclick="succ()">Succès</button></span></div>${pm?`<p class="mut">${pm}</p>`:''}
+<div class="card"><b>Mon niveau</b>${NIVS.map(([v,n])=>`<label class="chk"><input type="checkbox" ${v===niv()?'checked':''} onchange="setNiv('${v}')"> ${n}</label>`).join('')}<p class="mut" style="margin:6px 0 0">Tu ne vois que les cours de ton niveau.</p></div>
 <div class="card" style="display:flex;justify-content:center">${avatar(g.av,120)}</div><div class="tabs">${SL.map(([c,n])=>`<button class="btn ${c===sh?'':'alt'}" onclick="shop('${c}')">${n}</button>`).join('')}</div>
 <div class="grid">${ITEMS.filter(i=>i.k===sh).map(i=>{const own=!i.p||g.own.includes(i.id),eq=g.av[sh]===i.id;return `<button class="item ${eq?'eq':''}" onclick="buy('${i.id}')" ${!own&&g.ru<i.p?'disabled':''}>${avatar({...g.av,[sh]:i.id},56)}<b>${i.n}</b><span>${eq?'Équipé':own?'Équiper':i.p+' '+rb()}</span></button>`}).join('')}</div>`)}
 async function promo(){const v=document.getElementById('pc').value.trim().toUpperCase();if(!v)return;const g=G(),h=await sha(v);let C={};
@@ -305,7 +312,7 @@ function cview(){const c=cl[ci];R(`<button class="btn alt" onclick="home()">← 
 // ---- Révision
 function rev(ch){ev=false;ALL.forEach(c=>c.again=0);const t=day(),b=c=>P.progression[c.id]?.b||0,due=c=>!P.progression[c.id]||P.progression[c.id].due<=t;
   Q=shuf(ALL.filter(c=>ch==='all'||c.ch===ch)).sort((x,y)=>((b(x)>=MASTER)-(b(y)>=MASTER))||(due(y)-due(x))||(b(x)-b(y))).slice(0,10);
-  Q.ch=ch;delete P.progression._s;qi=0;combo=0;gained=0;good=0;nm=0;qview()}
+  if(!Q.length)return home();Q.ch=ch;delete P.progression._s;qi=0;combo=0;gained=0;good=0;nm=0;qview()}
 function qview(){
   if(qi>=Q.length)return end();
   cur=Q[qi];const c=cur;cur.opts=shuf([c.a,...c.p.slice(0,3)]);
@@ -330,7 +337,7 @@ function end(){delete P.progression._s;save();
 }
 // ---- Éval (QCM uniquement, rejouable, sans effet sur la répétition espacée)
 const col=p=>`hsl(${Math.round(p*1.2)},62%,36%)`;
-function evalStart(ch){ev=true;Q=shuf(ALL.filter(c=>ch==='all'||c.ch===ch)).sort((x,y)=>(P.progression[x.id]?.b||0)-(P.progression[y.id]?.b||0)).slice(0,10);Q.ch=ch;delete P.progression._s;qi=0;combo=0;gained=0;good=0;nm=0;qview()}
+function evalStart(ch){ev=true;Q=shuf(ALL.filter(c=>ch==='all'||c.ch===ch)).sort((x,y)=>(P.progression[x.id]?.b||0)-(P.progression[y.id]?.b||0)).slice(0,10);if(!Q.length)return home();Q.ch=ch;delete P.progression._s;qi=0;combo=0;gained=0;good=0;nm=0;qview()}
 function stats(ch){const L=(P.progression._ev||[]).filter(e=>ch==='all'||e.c===ch);if(!L.length)return'';const best=Math.max(...L.map(e=>e.s)),l5=L.slice(-5),avg=Math.round(l5.reduce((a,e)=>a+e.s,0)/l5.length);
   return `<div class="sts"><div><span class="mut">Meilleur éval</span><span class="sc" style="background:${col(best)}">${best}%</span></div><div><span class="mut">Moy. ${l5.length>1?l5.length+' derniers':'dernier'}</span><span class="sc" style="background:${col(avg)}">${avg}%</span></div></div>`}
 // ---- Classement
