@@ -1,0 +1,1593 @@
+{
+ "id": "fpv",
+ "titre": "Fonctions de plusieurs variables",
+ "court": "Plus. var.",
+ "niveau": "ENIB 2A",
+ "niv": "enib2a",
+ "cartes": [
+  {
+   "id": "1",
+   "d": 1,
+   "q": "Notation d'une fonction réelle de $n$ variables réelles définie sur un domaine $D$ ?",
+   "a": "$f:D\\subset\\mathbb{R}^n\\to\\mathbb{R}$",
+   "p": [
+    "$f:D\\subset\\mathbb{R}\\to\\mathbb{R}^n$",
+    "$f:D\\subset\\mathbb{R}^n\\to\\mathbb{R}^n$",
+    "$f:\\mathbb{R}\\to D\\subset\\mathbb{R}^n$"
+   ]
+  },
+  {
+   "id": "2",
+   "d": 1,
+   "q": "Que note-t-on $m$ dans l'écriture $f(m)$ ?",
+   "a": "Le $n$-uplet $(x_1,\\dots,x_n)$ du domaine de définition",
+   "p": [
+    "Le nombre de variables $n$",
+    "Un seul des réels $x_i$",
+    "La valeur $f(x_1,\\dots,x_n)$"
+   ]
+  },
+  {
+   "id": "3",
+   "d": 1,
+   "q": "Quand $m$ désigne le $n$-uplet $(x_1,\\dots,x_n)$, comment qualifie-t-on la fonction ?",
+   "a": "Ponctuelle",
+   "p": [
+    "Partielle",
+    "Homogène",
+    "Directionnelle"
+   ]
+  },
+  {
+   "id": "4",
+   "d": 1,
+   "q": "Que note $\\mathcal{F}_{\\mathcal{D}}$ ?",
+   "a": "L'ensemble des applications dont le domaine de définition est $D$",
+   "p": [
+    "L'ensemble des fonctions dérivables sur $D$",
+    "L'ensemble des points critiques de $f$ sur $D$",
+    "L'ensemble des valeurs prises par $f$ sur $D$"
+   ]
+  },
+  {
+   "id": "5",
+   "d": 1,
+   "q": "Pourquoi le cours se limite-t-il aux fonctions de deux variables $(x,y)$ ?",
+   "a": "Pour alléger les calculs : les résultats s'étendent à un plus grand nombre de variables",
+   "p": [
+    "Parce que les résultats sont faux dès trois variables",
+    "Parce que la dérivation n'existe pas en dimension 3",
+    "Parce que $\\mathbb{R}^n$ n'a pas de distance pour $n\\ge3$"
+   ]
+  },
+  {
+   "id": "6",
+   "d": 1,
+   "q": "Représentation graphique $\\mathcal{S}_f$ d'une fonction $f$ de deux variables ?",
+   "a": "La surface de $\\mathbb{R}^3$ d'équation $z=f(x,y)$",
+   "p": [
+    "La courbe de $\\mathbb{R}^2$ d'équation $y=f(x)$",
+    "La surface de $\\mathbb{R}^3$ d'équation $f(x,y)=0$",
+    "L'ensemble des points du plan $(x,y)$ où $f$ est définie"
+   ]
+  },
+  {
+   "id": "7",
+   "d": 1,
+   "q": "Un plan vertical parallèle à $(yOz)$ a pour équation ?",
+   "a": "$x=x_0$",
+   "p": [
+    "$y=y_0$",
+    "$z=k$",
+    "$x=y$"
+   ]
+  },
+  {
+   "id": "8",
+   "d": 2,
+   "q": "La coupe de $\\mathcal{S}_f$ par le plan $x=x_0$ représente quelle fonction ?",
+   "a": "La fonction partielle $f_{x=x_0}:y\\mapsto f(x_0,y)$",
+   "p": [
+    "La fonction partielle $f_{y=y_0}:x\\mapsto f(x,y_0)$",
+    "La fonction $y\\mapsto f(y,x_0)$",
+    "La fonction $y\\mapsto f_x'(x_0,y)$"
+   ]
+  },
+  {
+   "id": "9",
+   "d": 2,
+   "q": "La coupe de $\\mathcal{S}_f$ par le plan $y=y_0$ représente quelle fonction ?",
+   "a": "La fonction partielle $f_{y=y_0}:x\\mapsto f(x,y_0)$",
+   "p": [
+    "La fonction partielle $f_{x=x_0}:y\\mapsto f(x_0,y)$",
+    "La fonction $x\\mapsto f(y_0,x)$",
+    "La fonction $x\\mapsto f_y'(x,y_0)$"
+   ]
+  },
+  {
+   "id": "10",
+   "d": 3,
+   "q": "Dans quel repère trace-t-on la coupe de $\\mathcal{S}_f$ par le plan $y=y_0$ ?",
+   "a": "$(O_1(0,y_0,0),\\vec{i},\\vec{k})$",
+   "p": [
+    "$(O_1(x_0,0,0),\\vec{j},\\vec{k})$",
+    "$(O_1(0,y_0,0),\\vec{i},\\vec{j})$",
+    "$(O,\\vec{j},\\vec{k})$"
+   ]
+  },
+  {
+   "id": "11",
+   "d": 3,
+   "q": "Dans quel repère trace-t-on la coupe de $\\mathcal{S}_f$ par le plan $x=x_0$ ?",
+   "a": "$(O_1(x_0,0,0),\\vec{j},\\vec{k})$",
+   "p": [
+    "$(O_1(0,y_0,0),\\vec{i},\\vec{k})$",
+    "$(O_1(x_0,0,0),\\vec{i},\\vec{j})$",
+    "$(O,\\vec{i},\\vec{k})$"
+   ]
+  },
+  {
+   "id": "12",
+   "d": 1,
+   "q": "Courbe de niveau $k$ de $f$ ?",
+   "a": "Coupe de la surface par le plan $z=k$, d'équation $f(x,y)=k$",
+   "p": [
+    "Coupe de la surface par le plan $x=k$, d'équation $f(k,y)=z$",
+    "Ensemble des points où $f_x'=k$",
+    "Intersection de la surface avec l'axe $Oz$ à la hauteur $k$"
+   ]
+  },
+  {
+   "id": "13",
+   "d": 2,
+   "q": "Différence entre courbes de niveau et lignes de niveau ?",
+   "a": "Les lignes de niveau sont les projections des courbes de niveau (dans des plans $z=k$ différents) sur un plan horizontal commun",
+   "p": [
+    "Les lignes de niveau sont les coupes verticales de la surface par les plans $x=x_0$",
+    "Les lignes de niveau sont les tangentes aux courbes de niveau",
+    "Les lignes de niveau sont les courbes de niveau dont le gradient est nul"
+   ]
+  },
+  {
+   "id": "14",
+   "d": 2,
+   "q": "Pourquoi les courbes de niveau $k_1\\ne k_2$ ne sont-elles pas directement comparables ?",
+   "a": "Elles sont situées dans des plans différents ($z=k_1$ et $z=k_2$)",
+   "p": [
+    "Elles ont des équations de degrés différents",
+    "Elles ne se coupent jamais, même après projection",
+    "Elles ne sont définies que pour $k=0$"
+   ]
+  },
+  {
+   "id": "15",
+   "d": 2,
+   "q": "Lignes de niveau de $z=x^2+y^2$ ?",
+   "a": "Des cercles centrés à l'origine",
+   "p": [
+    "Des droites parallèles",
+    "Des hyperboles",
+    "Des paraboles"
+   ]
+  },
+  {
+   "id": "16",
+   "d": 3,
+   "q": "Lignes de niveau de $z=xy$ (pour $k\\ne0$) ?",
+   "a": "Des hyperboles $xy=k$",
+   "p": [
+    "Des cercles $x^2+y^2=k$",
+    "Des droites $x+y=k$",
+    "Des paraboles $y=kx^2$"
+   ]
+  },
+  {
+   "id": "17",
+   "d": 1,
+   "q": "Quelles sont les trois propriétés d'une distance $d$ sur $\\mathbb{R}^2$ ?",
+   "a": "Symétrie, séparation ($d=0\\iff m_1=m_2$), inégalité triangulaire",
+   "p": [
+    "Symétrie, positivité stricte, linéarité",
+    "Séparation, homogénéité, inégalité triangulaire",
+    "Symétrie, croissance, inégalité triangulaire"
+   ]
+  },
+  {
+   "id": "18",
+   "d": 1,
+   "q": "Propriété de symétrie d'une distance ?",
+   "a": "$d(m_1,m_2)=d(m_2,m_1)$",
+   "p": [
+    "$d(m_1,m_2)=-d(m_2,m_1)$",
+    "$d(m_1,m_2)=d(m_1,m_3)$",
+    "$d(m_1,m_2)=0$"
+   ]
+  },
+  {
+   "id": "19",
+   "d": 1,
+   "q": "Propriété de séparation d'une distance ?",
+   "a": "$d(m_1,m_2)=0\\iff m_1=m_2$",
+   "p": [
+    "$d(m_1,m_2)=0\\iff m_1\\ne m_2$",
+    "$d(m_1,m_2)=1\\iff m_1=m_2$",
+    "$d(m_1,m_2)=0\\iff d(m_1,m_3)=0$"
+   ]
+  },
+  {
+   "id": "20",
+   "d": 2,
+   "q": "Inégalité triangulaire pour une distance ?",
+   "a": "$d(m_1,m_2)+d(m_2,m_3)\\ge d(m_1,m_3)$",
+   "p": [
+    "$d(m_1,m_2)+d(m_2,m_3)\\le d(m_1,m_3)$",
+    "$d(m_1,m_2)\\,d(m_2,m_3)\\ge d(m_1,m_3)$",
+    "$d(m_1,m_2)-d(m_2,m_3)\\ge d(m_1,m_3)$"
+   ]
+  },
+  {
+   "id": "21",
+   "d": 1,
+   "q": "Distance euclidienne entre $m_1(x_1,y_1)$ et $m_2(x_2,y_2)$ ?",
+   "a": "$d(m_1,m_2)=\\sqrt{(x_1-x_2)^2+(y_1-y_2)^2}$",
+   "p": [
+    "$d(m_1,m_2)=(x_1-x_2)^2+(y_1-y_2)^2$",
+    "$d(m_1,m_2)=\\sqrt{|x_1-x_2|+|y_1-y_2|}$",
+    "$d(m_1,m_2)=\\sqrt{x_1^2-x_2^2+y_1^2-y_2^2}$"
+   ]
+  },
+  {
+   "id": "22",
+   "d": 2,
+   "q": "Quelles sont les deux autres distances citées dans le cours ?",
+   "a": "$d'=|x_1-x_2|+|y_1-y_2|$ et $d''=\\max(|x_1-x_2|,|y_1-y_2|)$",
+   "p": [
+    "$|x_1-x_2|\\,|y_1-y_2|$ et $\\min(|x_1-x_2|,|y_1-y_2|)$",
+    "$|x_1y_1-x_2y_2|$ et $\\max(|x_1|,|y_1|)$",
+    "$|x_1-x_2|-|y_1-y_2|$ et $\\max(x_1-x_2,y_1-y_2)$"
+   ]
+  },
+  {
+   "id": "23",
+   "d": 2,
+   "q": "Que signifie « les distances $d$, $d'$ et $d''$ sont équivalentes » ?",
+   "a": "Si l'une d'entre elles tend vers $0$, les autres aussi",
+   "p": [
+    "Elles prennent les mêmes valeurs en tout point",
+    "Elles définissent exactement les mêmes disques ouverts",
+    "Elles sont proportionnelles avec le même coefficient"
+   ]
+  },
+  {
+   "id": "24",
+   "d": 1,
+   "q": "Disque ouvert $D(\\Omega,r)$ de centre $\\Omega$ et de rayon $r$ ?",
+   "a": "$\\{M\\in\\mathbb{R}^2,\\ d(\\Omega,M)\\lt r\\}$",
+   "p": [
+    "$\\{M\\in\\mathbb{R}^2,\\ d(\\Omega,M)\\le r\\}$",
+    "$\\{M\\in\\mathbb{R}^2,\\ d(\\Omega,M)\\gt r\\}$",
+    "$\\{M\\in\\mathbb{R}^2,\\ d(\\Omega,M)=r\\}$"
+   ]
+  },
+  {
+   "id": "25",
+   "d": 1,
+   "q": "Comment appelle-t-on un disque ouvert en dimension supérieure à 2 ?",
+   "a": "Une boule ouverte",
+   "p": [
+    "Une sphère ouverte",
+    "Un disque fermé",
+    "Un voisinage ponctuel"
+   ]
+  },
+  {
+   "id": "26",
+   "d": 2,
+   "q": "Qu'est-ce qu'un voisinage d'un point $m_0$ ?",
+   "a": "Tout ensemble contenant un disque ouvert contenant $m_0$",
+   "p": [
+    "Tout ensemble contenu dans un disque ouvert de centre $m_0$",
+    "Tout ensemble fini de points proches de $m_0$",
+    "Tout ensemble dont $m_0$ est le seul point"
+   ]
+  },
+  {
+   "id": "27",
+   "d": 2,
+   "q": "Qu'est-ce qu'un ouvert de $\\mathbb{R}^2$ ?",
+   "a": "Un sous-ensemble qui est voisinage de chacun de ses points",
+   "p": [
+    "Un sous-ensemble qui contient son bord",
+    "Un sous-ensemble qui est voisinage d'au moins un de ses points",
+    "Un sous-ensemble borné de $\\mathbb{R}^2$"
+   ]
+  },
+  {
+   "id": "28",
+   "d": 2,
+   "q": "En dimension $\\ge2$, de combien de façons $m$ peut-il tendre vers $m_0$ ?",
+   "a": "Par une infinité de chemins différents",
+   "p": [
+    "Seulement par la droite ou par la gauche, comme en dimension 1",
+    "Par quatre directions : haut, bas, gauche, droite",
+    "Uniquement par des chemins rectilignes"
+   ]
+  },
+  {
+   "id": "29",
+   "d": 3,
+   "q": "Laquelle de ces conditions n'est PAS équivalente à $m(x,y)\\to m_0(x_0,y_0)$ ?",
+   "a": "$\\min(|x-x_0|,|y-y_0|)\\to0$",
+   "p": [
+    "$\\max(|x-x_0|,|y-y_0|)\\to0$",
+    "$|x-x_0|+|y-y_0|\\to0$",
+    "$\\sqrt{(x-x_0)^2+(y-y_0)^2}\\to0$"
+   ]
+  },
+  {
+   "id": "30",
+   "d": 2,
+   "q": "Que signifie $m\\to m_0$ en termes de coordonnées ?",
+   "a": "$x\\to x_0$ et $y\\to y_0$ simultanément",
+   "p": [
+    "$x\\to x_0$ ou $y\\to y_0$",
+    "$x\\to x_0$ puis $y\\to y_0$, l'ordre important",
+    "$x+y\\to x_0+y_0$"
+   ]
+  },
+  {
+   "id": "31",
+   "d": 3,
+   "q": "Définition de $\\lim_{m\\to m_0}f(m)=l$ ?",
+   "a": "$\\forall\\varepsilon\\gt0,\\ \\exists\\alpha\\gt0,\\ d(m,m_0)\\lt\\alpha\\Rightarrow|f(m)-l|\\lt\\varepsilon$",
+   "p": [
+    "$\\forall\\alpha\\gt0,\\ \\exists\\varepsilon\\gt0,\\ d(m,m_0)\\lt\\alpha\\Rightarrow|f(m)-l|\\lt\\varepsilon$",
+    "$\\forall\\varepsilon\\gt0,\\ \\exists\\alpha\\gt0,\\ |f(m)-l|\\lt\\varepsilon\\Rightarrow d(m,m_0)\\lt\\alpha$",
+    "$\\forall\\varepsilon\\gt0,\\ \\exists\\alpha\\gt0,\\ d(m,m_0)\\lt\\varepsilon\\Rightarrow|f(m)-l|\\lt\\alpha$"
+   ]
+  },
+  {
+   "id": "32",
+   "d": 1,
+   "q": "Si $f$ admet une limite en $m_0$, que peut-on dire de cette limite ?",
+   "a": "Elle est unique",
+   "p": [
+    "Elle dépend du chemin suivi",
+    "Elle est toujours égale à $f(m_0)$",
+    "Elle est toujours nulle"
+   ]
+  },
+  {
+   "id": "33",
+   "d": 1,
+   "q": "Les théorèmes d'opérations sur les limites (somme, produit, composition, comparaison) en plusieurs variables ?",
+   "a": "Ils restent vrais",
+   "p": [
+    "Ils sont faux dès la dimension 2",
+    "Ils ne valent que pour les polynômes",
+    "Ils valent sauf pour le produit"
+   ]
+  },
+  {
+   "id": "34",
+   "d": 2,
+   "q": "Si $\\lim_{m\\to m_0}f(m)=l$, que vaut la limite de $f$ le long d'un chemin quelconque menant à $m_0$ ?",
+   "a": "$l$, sur tous les chemins",
+   "p": [
+    "$l$, mais seulement le long des axes",
+    "Une valeur qui dépend du chemin",
+    "$f(m_0)$, quelle que soit la valeur de $l$"
+   ]
+  },
+  {
+   "id": "35",
+   "d": 2,
+   "q": "Deux chemins menant à $m_0$ donnent deux limites différentes pour $f$. Conclusion ?",
+   "a": "$f$ n'a pas de limite en $m_0$",
+   "p": [
+    "La limite est la moyenne des deux valeurs",
+    "La limite est la plus grande des deux valeurs",
+    "La limite existe mais n'est pas unique"
+   ]
+  },
+  {
+   "id": "36",
+   "d": 3,
+   "q": "Que dire de la limite de $\\dfrac{xy}{x^2+y^2}$ en $(0,0)$ ?",
+   "a": "Elle n'existe pas : sur $y=mx$ on trouve $\\dfrac{m}{1+m^2}$, qui dépend de $m$",
+   "p": [
+    "Elle vaut $0$, car $f$ est nulle sur les deux axes",
+    "Elle vaut $\\dfrac12$, car $f=\\dfrac12$ sur la diagonale $y=x$",
+    "Elle vaut $1$ par symétrie en $x$ et $y$"
+   ]
+  },
+  {
+   "id": "37",
+   "d": 3,
+   "q": "Quelle est l'erreur classique en coordonnées polaires $x=x_0+\\rho\\cos\\theta$, $y=y_0+\\rho\\sin\\theta$ ?",
+   "a": "Fixer $\\theta$ pendant que $\\rho\\to0$ : on ne teste que les chemins droits",
+   "p": [
+    "Laisser $\\theta$ varier librement dans $[0,2\\pi[$",
+    "Centrer les coordonnées polaires en $m_0$",
+    "Prendre $\\rho\\to0^+$ au lieu de $\\rho\\to0$"
+   ]
+  },
+  {
+   "id": "38",
+   "d": 3,
+   "q": "En polaires, que doit vérifier la limite quand $\\rho\\to0$ pour que $\\lim_{m\\to m_0}f(m)=l$ ?",
+   "a": "Valoir $l$ quelle que soit la valeur de $\\theta$ : un nombre indépendant de $\\theta$",
+   "p": [
+    "Dépendre de $\\theta$ de façon continue",
+    "Valoir $l$ pour au moins une valeur de $\\theta$",
+    "Valoir $l$ seulement pour $\\theta=0$ et $\\theta=\\frac{\\pi}{2}$"
+   ]
+  },
+  {
+   "id": "39",
+   "d": 3,
+   "q": "Méthode pratique pour montrer que $\\lim_{m\\to m_0}f(m)=l$ en polaires ?",
+   "a": "Majorer $|f(x_0+\\rho\\cos\\theta,y_0+\\rho\\sin\\theta)-l|$ par $K f_1(\\rho)$, avec $K\\gt0$ constante et $f_1(\\rho)\\to0$",
+   "p": [
+    "Calculer la limite pour $\\theta=0$ puis pour $\\theta=\\frac{\\pi}{2}$",
+    "Majorer $|f-l|$ par une fonction de $\\theta$ qui tend vers $0$",
+    "Minorer $|f-l|$ par une constante $K\\gt0$"
+   ]
+  },
+  {
+   "id": "40",
+   "d": 2,
+   "q": "Que signifie l'écriture $f(m)=l+\\varepsilon(m)$ ?",
+   "a": "$l$ est la limite de $f$ en $m_0$ et $\\lim_{m\\to m_0}\\varepsilon(m)=0$",
+   "p": [
+    "$f$ est continue en $m_0$ et $\\varepsilon(m_0)=l$",
+    "$l=f(m_0)$ et $\\varepsilon$ est bornée",
+    "$f$ est différentiable en $m_0$ et $\\varepsilon(m)\\to l$"
+   ]
+  },
+  {
+   "id": "41",
+   "d": 1,
+   "q": "Définition de la continuité de $f$ en $m_0$ ?",
+   "a": "$\\lim_{m\\to m_0}f(m)=f(m_0)$",
+   "p": [
+    "$f$ est définie en $m_0$",
+    "$\\lim_{m\\to m_0}f(m)$ existe, sans condition sur $f(m_0)$",
+    "$\\lim_{m\\to m_0}f(m)=0$"
+   ]
+  },
+  {
+   "id": "42",
+   "d": 1,
+   "q": "Quand dit-on que $f$ est continue sur un domaine ouvert $D$ ?",
+   "a": "Quand elle est continue en chaque point de $D$",
+   "p": [
+    "Quand elle est continue en au moins un point de $D$",
+    "Quand elle est bornée sur $D$",
+    "Quand elle est continue sur le bord de $D$"
+   ]
+  },
+  {
+   "id": "43",
+   "d": 1,
+   "q": "Quelles fonctions sont continues sans calcul ?",
+   "a": "$(x,y)\\mapsto x$, $(x,y)\\mapsto y$, les polynômes, et les sommes, produits, composées de fonctions continues",
+   "p": [
+    "Seulement $(x,y)\\mapsto x$ et $(x,y)\\mapsto y$",
+    "Seulement les polynômes",
+    "Toutes les fonctions qui admettent des dérivées partielles"
+   ]
+  },
+  {
+   "id": "44",
+   "d": 1,
+   "q": "Comment appelle-t-on une fonction continue ?",
+   "a": "De classe $\\mathcal{C}^0$",
+   "p": [
+    "De classe $\\mathcal{C}^1$",
+    "Différentiable",
+    "Homogène"
+   ]
+  },
+  {
+   "id": "45",
+   "d": 2,
+   "q": "Définition de $\\dfrac{\\partial f}{\\partial x}(x_0,y_0)$ ?",
+   "a": "$\\displaystyle\\lim_{x\\to x_0}\\dfrac{f(x,y_0)-f(x_0,y_0)}{x-x_0}$",
+   "p": [
+    "$\\displaystyle\\lim_{x\\to x_0}\\dfrac{f(x,y)-f(x_0,y_0)}{x-x_0}$",
+    "$\\displaystyle\\lim_{y\\to y_0}\\dfrac{f(x_0,y)-f(x_0,y_0)}{y-y_0}$",
+    "$\\displaystyle\\lim_{x\\to x_0}\\dfrac{f(x,y_0)-f(x_0,y_0)}{y-y_0}$"
+   ]
+  },
+  {
+   "id": "46",
+   "d": 2,
+   "q": "Définition de $\\dfrac{\\partial f}{\\partial y}(x_0,y_0)$ ?",
+   "a": "$\\displaystyle\\lim_{y\\to y_0}\\dfrac{f(x_0,y)-f(x_0,y_0)}{y-y_0}$",
+   "p": [
+    "$\\displaystyle\\lim_{x\\to x_0}\\dfrac{f(x,y_0)-f(x_0,y_0)}{x-x_0}$",
+    "$\\displaystyle\\lim_{y\\to y_0}\\dfrac{f(x,y)-f(x_0,y_0)}{y-y_0}$",
+    "$\\displaystyle\\lim_{y\\to y_0}\\dfrac{f(x_0,y)-f(x_0,y_0)}{x-x_0}$"
+   ]
+  },
+  {
+   "id": "47",
+   "d": 2,
+   "q": "Lien entre $\\dfrac{\\partial f}{\\partial x}(x_0,y_0)$ et les fonctions partielles ?",
+   "a": "$\\dfrac{\\partial f}{\\partial x}(x_0,y_0)=f_{y=y_0}'(x_0)$",
+   "p": [
+    "$\\dfrac{\\partial f}{\\partial x}(x_0,y_0)=f_{x=x_0}'(y_0)$",
+    "$\\dfrac{\\partial f}{\\partial x}(x_0,y_0)=f_{y=y_0}'(y_0)$",
+    "$\\dfrac{\\partial f}{\\partial x}(x_0,y_0)=f_{x=x_0}'(x_0)$"
+   ]
+  },
+  {
+   "id": "48",
+   "d": 1,
+   "q": "Quelle notation désigne aussi $\\dfrac{\\partial f}{\\partial x}$ ?",
+   "a": "$f_x'$",
+   "p": [
+    "$f_y'$",
+    "$f_{xx}''$",
+    "$df_x$"
+   ]
+  },
+  {
+   "id": "49",
+   "d": 1,
+   "q": "Que représente le symbole $\\dfrac{\\partial}{\\partial x}$ ?",
+   "a": "L'opérateur de dérivation par rapport à $x$ : $f\\mapsto\\dfrac{\\partial f}{\\partial x}$",
+   "p": [
+    "La différentielle de $f$",
+    "Le gradient de $f$",
+    "Une constante égale à $f'(x)$"
+   ]
+  },
+  {
+   "id": "50",
+   "d": 2,
+   "q": "Interprétation géométrique de $f_x'(x_0,y_0)$ ?",
+   "a": "Coefficient directeur de la tangente à la coupe de $\\mathcal{S}_f$ par le plan $y=y_0$, en $m_0$",
+   "p": [
+    "Coefficient directeur de la tangente à la coupe de $\\mathcal{S}_f$ par le plan $x=x_0$, en $m_0$",
+    "Coefficient directeur du plan tangent à $\\mathcal{S}_f$ en $m_0$",
+    "Altitude $z$ du point de la surface au-dessus de $m_0$"
+   ]
+  },
+  {
+   "id": "51",
+   "d": 2,
+   "q": "Interprétation géométrique de $f_y'(x_0,y_0)$ ?",
+   "a": "Coefficient directeur de la tangente à la coupe de $\\mathcal{S}_f$ par le plan $x=x_0$, en $m_0$",
+   "p": [
+    "Coefficient directeur de la tangente à la coupe de $\\mathcal{S}_f$ par le plan $y=y_0$, en $m_0$",
+    "Coefficient directeur de la normale à $\\mathcal{S}_f$ en $m_0$",
+    "Pente de la ligne de niveau passant par $m_0$"
+   ]
+  },
+  {
+   "id": "52",
+   "d": 1,
+   "q": "Pour calculer $\\dfrac{\\partial f}{\\partial x}$, comment traite-t-on la variable $y$ ?",
+   "a": "Comme une constante",
+   "p": [
+    "Comme une fonction de $x$ à dériver aussi",
+    "On pose $y=x$",
+    "On pose $y=0$"
+   ]
+  },
+  {
+   "id": "53",
+   "d": 2,
+   "q": "Pour $f(x,y)=x^2y+\\sin(xy)$, que vaut $f_x'$ ?",
+   "a": "$2xy+y\\cos(xy)$",
+   "p": [
+    "$2xy+\\cos(xy)$",
+    "$x^2+x\\cos(xy)$",
+    "$2xy+x\\cos(xy)$"
+   ]
+  },
+  {
+   "id": "54",
+   "d": 2,
+   "q": "Pour $f(x,y)=x^2y+\\sin(xy)$, que vaut $f_y'$ ?",
+   "a": "$x^2+x\\cos(xy)$",
+   "p": [
+    "$2xy+y\\cos(xy)$",
+    "$x^2+\\cos(xy)$",
+    "$x^2+y\\cos(xy)$"
+   ]
+  },
+  {
+   "id": "55",
+   "d": 2,
+   "q": "En physique, que signifie $\\left(\\dfrac{\\partial V}{\\partial P}\\right)_{T=T_0}$ ?",
+   "a": "Dérivée de $V$ par rapport à $P$, la température étant maintenue constante égale à $T_0$",
+   "p": [
+    "Dérivée de $V$ par rapport à $T$, la pression étant constante",
+    "Dérivée de $P$ par rapport à $V$ à $T$ variable",
+    "Dérivée totale de $V$ quand $P$ et $T$ varient ensemble"
+   ]
+  },
+  {
+   "id": "56",
+   "d": 2,
+   "q": "Différence de notation entre physique et mathématiques pour une dérivée partielle ?",
+   "a": "En maths les autres variables sont implicitement constantes ; en physique on précise le chemin (ex. $T$ constant)",
+   "p": [
+    "En maths on précise toujours les variables constantes, pas en physique",
+    "En physique toutes les variables sont dérivées simultanément",
+    "Il n'y a aucune différence, car aucune variable n'est jamais gardée constante"
+   ]
+  },
+  {
+   "id": "57",
+   "d": 2,
+   "q": "Théorème liant dérivées partielles et continuité en $m_0$ ?",
+   "a": "Si les dérivées partielles sont continues en $m_0$ (ouvert contenant $m_0$), alors $f$ est continue en $m_0$",
+   "p": [
+    "Si les dérivées partielles existent en $m_0$, alors $f$ est continue en $m_0$",
+    "Si $f$ est continue en $m_0$, alors ses dérivées partielles existent",
+    "$f$ est continue en $m_0$ si et seulement si elle a des dérivées partielles"
+   ]
+  },
+  {
+   "id": "58",
+   "d": 3,
+   "q": "L'existence des dérivées partielles en $m_0$ suffit-elle à la continuité en $m_0$ ?",
+   "a": "Non : ex. $\\dfrac{xy}{x^2+y^2}$ prolongée par $0$ en $(0,0)$ y a des dérivées partielles mais n'est pas continue",
+   "p": [
+    "Oui, c'est le contenu du théorème",
+    "Oui, mais seulement si les deux dérivées partielles sont égales",
+    "Oui en dimension 2, non en dimension 3"
+   ]
+  },
+  {
+   "id": "59",
+   "d": 1,
+   "q": "Comment note-t-on $\\dfrac{\\partial}{\\partial x}\\left(\\dfrac{\\partial f}{\\partial x}\\right)$ ?",
+   "a": "$\\dfrac{\\partial^2f}{\\partial x^2}=f_{xx}''$",
+   "p": [
+    "$\\left(\\dfrac{\\partial f}{\\partial x}\\right)^2$",
+    "$\\dfrac{\\partial f}{\\partial x^2}$",
+    "$2\\dfrac{\\partial f}{\\partial x}$"
+   ]
+  },
+  {
+   "id": "60",
+   "d": 2,
+   "q": "Combien de dérivées partielles secondes pour une fonction de deux variables ?",
+   "a": "4 ($f_{xx}'',f_{xy}'',f_{yx}'',f_{yy}''$), dont 3 distinctes sous les hypothèses de Schwarz",
+   "p": [
+    "2 ($f_{xx}''$ et $f_{yy}''$)",
+    "3, toujours distinctes",
+    "6, en comptant les ordres de dérivation"
+   ]
+  },
+  {
+   "id": "61",
+   "d": 2,
+   "q": "Théorème de Schwarz ?",
+   "a": "Si $f_{xy}''$ et $f_{yx}''$ sont continues sur un ouvert $U$, alors elles sont égales",
+   "p": [
+    "Si $f_{xx}''$ et $f_{yy}''$ sont continues sur $U$, alors elles sont égales",
+    "Si $f$ est continue sur $U$, alors $f_{xy}''=f_{yx}''$",
+    "$f_{xy}''=f_{yx}''$ pour toute fonction qui admet des dérivées partielles secondes"
+   ]
+  },
+  {
+   "id": "62",
+   "d": 2,
+   "q": "Que dit l'extension de Schwarz aux ordres supérieurs pour $\\dfrac{\\partial^{n+p}f}{\\partial x^n\\partial y^p}$ ?",
+   "a": "Elle ne dépend pas de l'ordre de dérivation en $x$ et $y$, à condition que le résultat soit continu",
+   "p": [
+    "Elle dépend toujours de l'ordre de dérivation",
+    "Elle ne dépend de l'ordre que si $n\\ne p$",
+    "Elle est toujours nulle dès que $n+p\\ge3$"
+   ]
+  },
+  {
+   "id": "63",
+   "d": 2,
+   "q": "Pour $f(x,y)=x^3y^2$, que vaut $f_{xy}''$ ?",
+   "a": "$6x^2y$",
+   "p": [
+    "$6xy^2$",
+    "$6x^2y^2$",
+    "$3x^2y$"
+   ]
+  },
+  {
+   "id": "64",
+   "d": 3,
+   "q": "Définition de la dérivée directionnelle $f_{\\vec{u}}'(m_0)$, $\\vec{u}=(\\cos\\theta,\\sin\\theta)$ ?",
+   "a": "$\\displaystyle\\lim_{\\rho\\to0}\\dfrac{f(x_0+\\rho\\cos\\theta,\\,y_0+\\rho\\sin\\theta)-f(x_0,y_0)}{\\rho}$",
+   "p": [
+    "$\\displaystyle\\lim_{\\rho\\to0}\\dfrac{f(x_0+\\rho\\cos\\theta,\\,y_0+\\rho\\sin\\theta)-f(x_0,y_0)}{\\rho^2}$",
+    "$\\displaystyle\\lim_{\\rho\\to0}f(x_0+\\rho\\cos\\theta,\\,y_0+\\rho\\sin\\theta)$",
+    "$\\displaystyle\\lim_{\\rho\\to0}\\dfrac{f(x_0+\\rho\\cos\\theta,\\,y_0+\\rho\\sin\\theta)-f(x_0,y_0)}{\\rho\\cos\\theta}$"
+   ]
+  },
+  {
+   "id": "65",
+   "d": 2,
+   "q": "Dans la dérivée directionnelle, $\\theta$ est-il fixé ?",
+   "a": "Oui : $\\theta$ est fixé et le résultat dépend en général de $\\theta$",
+   "p": [
+    "Non : $\\theta$ varie et le résultat n'en dépend pas",
+    "Oui : $\\theta$ est fixé et le résultat n'en dépend jamais",
+    "Non : on prend le maximum sur $\\theta$"
+   ]
+  },
+  {
+   "id": "66",
+   "d": 2,
+   "q": "Interprétation géométrique de $f_{\\vec{u}}'(m_0)$ ?",
+   "a": "Coefficient directeur de la tangente à la coupe de $\\mathcal{S}_f$ par le plan vertical repéré par $(m_0,\\vec{u},\\vec{k})$",
+   "p": [
+    "Coefficient directeur de la tangente à la coupe par le plan $z=f(m_0)$",
+    "Altitude du point $M$ de la surface au-dessus de $m_0$",
+    "Longueur du vecteur $\\vec{u}$ projeté sur le plan tangent"
+   ]
+  },
+  {
+   "id": "67",
+   "d": 1,
+   "q": "Que sont $f_x'$ et $f_y'$ parmi les dérivées directionnelles ?",
+   "a": "Les dérivées dans les directions respectives de $\\vec{i}$ et de $\\vec{j}$",
+   "p": [
+    "Les dérivées dans les directions respectives de $\\vec{j}$ et de $\\vec{i}$",
+    "Les dérivées dans la direction de $\\vec{k}$",
+    "Les dérivées dans les directions de $\\vec{i}+\\vec{j}$ et $\\vec{i}-\\vec{j}$"
+   ]
+  },
+  {
+   "id": "68",
+   "d": 1,
+   "q": "Vecteur unitaire de direction $\\theta$ dans le plan ?",
+   "a": "$\\vec{u}=(\\cos\\theta,\\sin\\theta)$",
+   "p": [
+    "$\\vec{u}=(\\sin\\theta,\\cos\\theta)$",
+    "$\\vec{u}=(\\rho\\cos\\theta,\\rho\\sin\\theta)$",
+    "$\\vec{u}=(\\cos\\theta,\\cos\\theta)$"
+   ]
+  },
+  {
+   "id": "69",
+   "d": 3,
+   "q": "Définition : $f$ est différentiable en $m_0$ si ...",
+   "a": "$\\exists A,B\\in\\mathbb{R}$ tels que $f(x_0+h,y_0+k)=f(x_0,y_0)+Ah+Bk+(|h|+|k|)\\varepsilon(h,k)$, avec $\\varepsilon\\to0$ quand $|h|+|k|\\to0$",
+   "p": [
+    "$\\exists A,B\\in\\mathbb{R}$ tels que $f(x_0+h,y_0+k)=f(x_0,y_0)+Ah+Bk$ exactement",
+    "$\\exists A,B\\in\\mathbb{R}$ tels que $f(x_0+h,y_0+k)=f(x_0,y_0)+Ah+Bk+\\varepsilon(h,k)$, avec $\\varepsilon\\to\\infty$",
+    "$f$ admet deux dérivées partielles en $m_0$"
+   ]
+  },
+  {
+   "id": "70",
+   "d": 2,
+   "q": "Si $f$ est différentiable en $m_0$, que valent $A$ et $B$ et que peut-on dire de $f$ ?",
+   "a": "$A=f_x'(m_0)$, $B=f_y'(m_0)$ ; $f$ est continue en $m_0$ et ses dérivées partielles existent",
+   "p": [
+    "$A=f_y'(m_0)$, $B=f_x'(m_0)$ ; $f$ est continue en $m_0$",
+    "$A=f_x'(m_0)$, $B=f_y'(m_0)$ ; mais $f$ peut être discontinue en $m_0$",
+    "$A=f(m_0)$, $B=0$ ; $f$ est de classe $\\mathcal{C}^1$ en $m_0$"
+   ]
+  },
+  {
+   "id": "71",
+   "d": 2,
+   "q": "Équation du plan tangent à $\\mathcal{S}_f$ en $m_0$ (si $f$ est différentiable) ?",
+   "a": "$z=f(x_0,y_0)+f_x'(x_0,y_0)(x-x_0)+f_y'(x_0,y_0)(y-y_0)$",
+   "p": [
+    "$z=f_x'(x_0,y_0)(x-x_0)+f_y'(x_0,y_0)(y-y_0)$",
+    "$z=f(x_0,y_0)+f_x'(x_0,y_0)(y-y_0)+f_y'(x_0,y_0)(x-x_0)$",
+    "$z=f(x_0,y_0)+f_x'(x_0,y_0)\\,x+f_y'(x_0,y_0)\\,y$"
+   ]
+  },
+  {
+   "id": "72",
+   "d": 2,
+   "q": "Différentielle première $df$ de $f$ en $m_0$ ?",
+   "a": "L'application linéaire $(h,k)\\mapsto f_x'(m_0)h+f_y'(m_0)k$ (application tangente)",
+   "p": [
+    "Le nombre $f_x'(m_0)+f_y'(m_0)$",
+    "L'application $(h,k)\\mapsto f(x_0+h,y_0+k)$",
+    "L'application $(h,k)\\mapsto f_x'(m_0)k+f_y'(m_0)h$"
+   ]
+  },
+  {
+   "id": "73",
+   "d": 4,
+   "q": "Critère de différentiabilité en $(x_0,y_0)$ avec $f_x'$, $f_y'$ définies ?",
+   "a": "$\\displaystyle\\lim_{\\rho\\to0}\\left(\\dfrac{f(x_0+\\rho\\cos\\theta,y_0+\\rho\\sin\\theta)-f(x_0,y_0)}{\\rho}-(\\cos\\theta f_x'+\\sin\\theta f_y')\\right)=0$",
+   "p": [
+    "$\\displaystyle\\lim_{\\rho\\to0}\\dfrac{f(x_0+\\rho\\cos\\theta,y_0+\\rho\\sin\\theta)-f(x_0,y_0)}{\\rho}$ existe pour un $\\theta$",
+    "$f_x'$ et $f_y'$ sont définies en $m_0$, rien d'autre",
+    "$\\displaystyle\\lim_{\\rho\\to0}\\left(f(x_0+\\rho\\cos\\theta,y_0+\\rho\\sin\\theta)-\\cos\\theta f_x'-\\sin\\theta f_y'\\right)=0$"
+   ]
+  },
+  {
+   "id": "74",
+   "d": 1,
+   "q": "Que dire des sommes, produits et quotients de fonctions différentiables ?",
+   "a": "Ils sont différentiables (quotients : dénominateur non nul)",
+   "p": [
+    "Ils sont différentiables sauf les produits",
+    "Ils sont seulement continus",
+    "Ils sont différentiables, même si le dénominateur s'annule"
+   ]
+  },
+  {
+   "id": "75",
+   "d": 2,
+   "q": "Que valent $dx$ et $dy$, et que devient alors $df$ ?",
+   "a": "$dx=h$ et $dy=k$ ; donc $df=f_x'\\,dx+f_y'\\,dy$",
+   "p": [
+    "$dx=1$ et $dy=1$ ; donc $df=f_x'+f_y'$",
+    "$dx=k$ et $dy=h$ ; donc $df=f_x'\\,dy+f_y'\\,dx$",
+    "$dx=f_x'$ et $dy=f_y'$ ; donc $df=dx+dy$"
+   ]
+  },
+  {
+   "id": "76",
+   "d": 1,
+   "q": "Gradient de $f$ ?",
+   "a": "$\\vec{\\nabla f}=(f_x',f_y')$, tel que $df=\\vec{\\nabla f}\\cdot d\\vec{OM}$",
+   "p": [
+    "$\\vec{\\nabla f}=(f_y',f_x')$",
+    "$\\vec{\\nabla f}=f_x'+f_y'$ (un scalaire)",
+    "$\\vec{\\nabla f}=(f_{xx}'',f_{yy}'')$"
+   ]
+  },
+  {
+   "id": "77",
+   "d": 2,
+   "q": "Direction de $\\vec{\\nabla f}$ par rapport aux lignes de niveau ?",
+   "a": "Orthogonale aux lignes de niveau",
+   "p": [
+    "Tangente aux lignes de niveau",
+    "Parallèle à l'axe $Oz$",
+    "Inclinée de $45°$ par rapport aux lignes de niveau"
+   ]
+  },
+  {
+   "id": "78",
+   "d": 2,
+   "q": "Sens et direction de $\\vec{\\nabla f}$ sur la surface ?",
+   "a": "Suivant la plus grande pente, dans le sens des valeurs croissantes de $f$",
+   "p": [
+    "Suivant la plus grande pente, dans le sens des valeurs décroissantes de $f$",
+    "Suivant la plus faible pente (le long de la ligne de niveau)",
+    "Suivant l'axe $Ox$, dans le sens croissant"
+   ]
+  },
+  {
+   "id": "79",
+   "d": 2,
+   "q": "Que signifient des lignes de niveau très rapprochées ?",
+   "a": "Le module de $\\vec{\\nabla f}$ est grand (pente forte)",
+   "p": [
+    "Le module de $\\vec{\\nabla f}$ est petit (pente faible)",
+    "Le gradient est nul",
+    "Le module de $\\vec{\\nabla f}$ est constant"
+   ]
+  },
+  {
+   "id": "80",
+   "d": 3,
+   "q": "Pour $f$ différentiable, que vaut $f_{\\vec{u}}'(m_0)$ ($\\vec{u}$ unitaire) ?",
+   "a": "$\\vec{u}\\cdot\\vec{\\nabla f}(m_0)$",
+   "p": [
+    "$\\|\\vec{u}\\|\\,\\|\\vec{\\nabla f}(m_0)\\|$",
+    "$\\vec{u}+\\vec{\\nabla f}(m_0)$",
+    "$\\cos\\theta\\,f_x'(m_0)+\\cos\\theta\\,f_y'(m_0)$"
+   ]
+  },
+  {
+   "id": "81",
+   "d": 3,
+   "q": "Dans quelle direction $f_{\\vec{u}}'(m_0)$ est-elle maximale, et que vaut ce maximum ?",
+   "a": "Celle de $\\vec{\\nabla f}(m_0)$ ; le maximum vaut $\\|\\vec{\\nabla f}(m_0)\\|$",
+   "p": [
+    "Celle orthogonale à $\\vec{\\nabla f}(m_0)$ ; le maximum vaut $\\|\\vec{\\nabla f}(m_0)\\|$",
+    "Celle de $\\vec{\\nabla f}(m_0)$ ; le maximum vaut $\\|\\vec{\\nabla f}(m_0)\\|^2$",
+    "Celle orthogonale à $\\vec{\\nabla f}(m_0)$ ; le maximum vaut $0$"
+   ]
+  },
+  {
+   "id": "82",
+   "d": 3,
+   "q": "Que vaut $f_{\\vec{u}}'(m_0)$ si $\\vec{u}$ est tangent à la ligne de niveau passant par $m_0$ ?",
+   "a": "$0$",
+   "p": [
+    "$\\|\\vec{\\nabla f}(m_0)\\|$",
+    "$1$",
+    "$-\\|\\vec{\\nabla f}(m_0)\\|$"
+   ]
+  },
+  {
+   "id": "83",
+   "d": 1,
+   "q": "En physique, qu'est-ce que le gradient d'une quantité ponctuelle $T(M)$ ?",
+   "a": "Le gradient de la fonction associant à $(x,y,z)$ (repère orthonormé) la valeur de $T$ en $M$",
+   "p": [
+    "La dérivée de $T$ par rapport au temps",
+    "La valeur de $T$ au point $M$",
+    "La dérivée de $T$ par rapport à $x$ seulement"
+   ]
+  },
+  {
+   "id": "84",
+   "d": 2,
+   "q": "Condition suffisante de différentiabilité en $m_0$ ?",
+   "a": "Dérivées partielles premières continues en $m_0$ ; $f$ est alors de classe $\\mathcal{C}^1$",
+   "p": [
+    "Dérivées partielles premières existent en $m_0$",
+    "$f$ est continue en $m_0$",
+    "$f$ est différentiable en $m_0$ (réciproque du théorème)"
+   ]
+  },
+  {
+   "id": "85",
+   "d": 3,
+   "q": "Quelle chaîne d'implications est correcte ?",
+   "a": "$\\mathcal{C}^1\\Rightarrow$ différentiable $\\Rightarrow$ continue (et dérivées partielles existent)",
+   "p": [
+    "Continue $\\Rightarrow$ différentiable $\\Rightarrow\\mathcal{C}^1$",
+    "Dérivables partiellement $\\Rightarrow$ différentiable $\\Rightarrow$ continue",
+    "$\\mathcal{C}^1\\Rightarrow$ continue $\\Rightarrow$ différentiable"
+   ]
+  },
+  {
+   "id": "86",
+   "d": 3,
+   "q": "Pour $f(x,y)=x^2y+y^3$, que vaut $\\vec{\\nabla f}(1,2)$ ?",
+   "a": "$(4,\\,13)$",
+   "p": [
+    "$(13,\\,4)$",
+    "$(4,\\,7)$",
+    "$(2,\\,13)$"
+   ]
+  },
+  {
+   "id": "87",
+   "d": 3,
+   "q": "Pour $f(x,y)=x^2+y^2$, que vaut la dérivée en $(1,2)$ suivant $\\vec{u}=\\left(\\frac35,\\frac45\\right)$ ?",
+   "a": "$\\dfrac{22}{5}$",
+   "p": [
+    "$\\dfrac{14}{5}$",
+    "$2\\sqrt5$",
+    "$\\dfrac{18}{5}$"
+   ]
+  },
+  {
+   "id": "88",
+   "d": 3,
+   "q": "Plan tangent à $z=x^2+y^2$ au point d'abscisse et d'ordonnée $(1,2)$ ?",
+   "a": "$z=5+2(x-1)+4(y-2)$",
+   "p": [
+    "$z=5+4(x-1)+2(y-2)$",
+    "$z=2(x-1)+4(y-2)$",
+    "$z=5+2x+4y$"
+   ]
+  },
+  {
+   "id": "89",
+   "d": 3,
+   "q": "$g:\\mathbb{R}^2\\to\\mathbb{R}$ différentiable en $m_0$, $f:\\mathbb{R}\\to\\mathbb{R}$ dérivable en $g(m_0)$. Que vaut $\\vec{\\nabla F}(m_0)$ pour $F=f\\circ g$ ?",
+   "a": "$f'(g(m_0))\\,\\vec{\\nabla g}(m_0)$",
+   "p": [
+    "$f'(m_0)\\,\\vec{\\nabla g}(m_0)$",
+    "$f(g(m_0))\\,\\vec{\\nabla g}(m_0)$",
+    "$f'(g(m_0))+\\vec{\\nabla g}(m_0)$"
+   ]
+  },
+  {
+   "id": "90",
+   "d": 2,
+   "q": "Que dire des lignes de niveau de $F=f\\circ g$ et de celles de $g$ ?",
+   "a": "Ce sont les mêmes familles (les gradients sont colinéaires)",
+   "p": [
+    "Elles sont orthogonales entre elles",
+    "Elles n'ont aucun lien en général",
+    "Elles sont les mêmes seulement si $f'=1$"
+   ]
+  },
+  {
+   "id": "91",
+   "d": 3,
+   "q": "Lignes de niveau de $\\dfrac{\\sin(y-x^2)}{1+(y-x^2)^2}$ ?",
+   "a": "Des paraboles $y=x^2+c$, translatées de $y=x^2$ selon $(Oy)$",
+   "p": [
+    "Des cercles centrés sur la parabole $y=x^2$",
+    "Des droites $y=cx$",
+    "Des paraboles translatées de $y=x^2$ selon $(Ox)$"
+   ]
+  },
+  {
+   "id": "92",
+   "d": 1,
+   "q": "Qu'appelle-t-on chemin paramétré ?",
+   "a": "La courbe représentative d'une fonction continue $t\\mapsto(x(t),y(t))$",
+   "p": [
+    "La courbe d'équation $y=f(x)$",
+    "La ligne de niveau d'une fonction de deux variables",
+    "Le graphe de $f$ dans $\\mathbb{R}^3$"
+   ]
+  },
+  {
+   "id": "93",
+   "d": 2,
+   "q": "Hypothèses du théorème de dérivation sur un chemin paramétré $F=f\\circ m$ ?",
+   "a": "$m$ de classe $\\mathcal{C}^1$ en $t_0$ et $f$ de classe $\\mathcal{C}^1$ en $m_0=m(t_0)$",
+   "p": [
+    "$m$ et $f$ seulement continues",
+    "$f$ de classe $\\mathcal{C}^1$ et $m$ seulement continue",
+    "$m$ et $f$ de classe $\\mathcal{C}^2$"
+   ]
+  },
+  {
+   "id": "94",
+   "d": 3,
+   "q": "Que vaut $F'(t_0)$ pour $F=f\\circ m$, $m(t)=(x(t),y(t))$ ?",
+   "a": "$F'(t_0)=f_x'(m_0)\\,x'(t_0)+f_y'(m_0)\\,y'(t_0)=\\vec{\\nabla f}(m_0)\\cdot(x',y')$",
+   "p": [
+    "$F'(t_0)=f_x'(m_0)\\,y'(t_0)+f_y'(m_0)\\,x'(t_0)$",
+    "$F'(t_0)=f_x'(m_0)\\,x'(t_0)\\,f_y'(m_0)\\,y'(t_0)$",
+    "$F'(t_0)=f_x'(m_0)+f_y'(m_0)+x'(t_0)+y'(t_0)$"
+   ]
+  },
+  {
+   "id": "95",
+   "d": 3,
+   "q": "Pour $f(x,y)=x^2y$ et $x=\\cos t$, $y=\\sin t$, que vaut $F'(t)$ avec $F(t)=f(x(t),y(t))$ ?",
+   "a": "$-2\\cos t\\sin^2t+\\cos^3t$",
+   "p": [
+    "$-2\\cos t\\sin^2t-\\cos^3t$",
+    "$2\\cos t\\sin^2t+\\cos^3t$",
+    "$-2\\sin t\\cos^2t+\\sin^3t$"
+   ]
+  },
+  {
+   "id": "96",
+   "d": 2,
+   "q": "Pour $F(u,v)=f(x(u,v),y(u,v))$, que valent $F_u'$ et $F_v'$ ?",
+   "a": "$F_u'=f_x'x_u'+f_y'y_u'$ et $F_v'=f_x'x_v'+f_y'y_v'$",
+   "p": [
+    "$F_u'=f_x'x_u'+f_y'x_v'$ et $F_v'=f_x'y_u'+f_y'y_v'$",
+    "$F_u'=f_x'x_u'\\,f_y'y_u'$ et $F_v'=f_x'x_v'\\,f_y'y_v'$",
+    "$F_u'=f_x'x_v'+f_y'y_v'$ et $F_v'=f_x'x_u'+f_y'y_u'$"
+   ]
+  },
+  {
+   "id": "97",
+   "d": 2,
+   "q": "Matrice jacobienne du changement de variables $(u,v)\\mapsto(x,y)$ ?",
+   "a": "$J=\\begin{pmatrix}x_u'&x_v'\\\\y_u'&y_v'\\end{pmatrix}$, notée aussi $\\dfrac{D(x,y)}{D(u,v)}$",
+   "p": [
+    "$J=\\begin{pmatrix}x_u'&y_u'\\\\x_v'&y_v'\\end{pmatrix}$ sans autre notation",
+    "$J=\\begin{pmatrix}x_u'&x_v'\\\\y_v'&y_u'\\end{pmatrix}$",
+    "$J=\\begin{pmatrix}x_u'&y_v'\\\\y_u'&x_v'\\end{pmatrix}$"
+   ]
+  },
+  {
+   "id": "98",
+   "d": 3,
+   "q": "Relation entre $\\vec{\\nabla F}$ et $\\vec{\\nabla f}$ dans un changement de variables ?",
+   "a": "$\\vec{\\nabla F}=J^T\\,\\vec{\\nabla f}$, avec $J=\\begin{pmatrix}x_u'&x_v'\\\\y_u'&y_v'\\end{pmatrix}$",
+   "p": [
+    "$\\vec{\\nabla F}=J\\,\\vec{\\nabla f}$",
+    "$\\vec{\\nabla F}=J^{-1}\\vec{\\nabla f}$",
+    "$\\vec{\\nabla F}=\\det(J)\\,\\vec{\\nabla f}$"
+   ]
+  },
+  {
+   "id": "99",
+   "d": 2,
+   "q": "Qu'est-ce que le jacobien et que représente-t-il ?",
+   "a": "Le déterminant de la matrice jacobienne ; le rapport des surfaces pour une faible variation de $u$ et $v$",
+   "p": [
+    "La trace de la matrice jacobienne ; le rapport des périmètres",
+    "Le déterminant de la jacobienne ; le rapport des vitesses de $u$ et $v$",
+    "Le rang de la jacobienne ; le nombre de variables indépendantes"
+   ]
+  },
+  {
+   "id": "100",
+   "d": 2,
+   "q": "Si le jacobien est non nul en un point, que dire du changement de variables ?",
+   "a": "Il est localement bijectif et sa réciproque a pour matrice la matrice inverse",
+   "p": [
+    "Il est globalement bijectif sur $\\mathbb{R}^2$",
+    "Il est localement bijectif et sa réciproque a pour matrice la transposée",
+    "Il n'est pas localement bijectif"
+   ]
+  },
+  {
+   "id": "101",
+   "d": 2,
+   "q": "Propriétés d'un changement de variables affine $x=au+bv+c$, $y=a'u+b'v+c'$ ?",
+   "a": "Il transforme les droites en droites et a une jacobienne constante",
+   "p": [
+    "Il transforme les droites en cercles et a un jacobien égal à $r$",
+    "Il transforme les droites en droites et a un jacobien nul",
+    "Il transforme les cercles en cercles et a un jacobien égal à $1$"
+   ]
+  },
+  {
+   "id": "102",
+   "d": 2,
+   "q": "Jacobien d'une rotation d'angle $\\theta$ ?",
+   "a": "$1$",
+   "p": [
+    "$-1$",
+    "$\\cos\\theta$",
+    "$r$"
+   ]
+  },
+  {
+   "id": "103",
+   "d": 2,
+   "q": "Jacobien du passage polaires $\\to$ cartésiennes ($x=r\\cos\\theta$, $y=r\\sin\\theta$) ?",
+   "a": "$r$",
+   "p": [
+    "$r^2$",
+    "$1$",
+    "$\\dfrac1r$"
+   ]
+  },
+  {
+   "id": "104",
+   "d": 3,
+   "q": "Matrice jacobienne du passage polaires $\\to$ cartésiennes ?",
+   "a": "$\\begin{pmatrix}\\cos\\theta&-r\\sin\\theta\\\\\\sin\\theta&r\\cos\\theta\\end{pmatrix}$",
+   "p": [
+    "$\\begin{pmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{pmatrix}$",
+    "$\\begin{pmatrix}\\cos\\theta&r\\sin\\theta\\\\\\sin\\theta&-r\\cos\\theta\\end{pmatrix}$",
+    "$\\begin{pmatrix}-r\\sin\\theta&\\cos\\theta\\\\r\\cos\\theta&\\sin\\theta\\end{pmatrix}$"
+   ]
+  },
+  {
+   "id": "105",
+   "d": 4,
+   "q": "Matrice inverse de la jacobienne du passage polaires $\\to$ cartésiennes ?",
+   "a": "$\\begin{pmatrix}\\cos\\theta&\\sin\\theta\\\\-\\dfrac{\\sin\\theta}{r}&\\dfrac{\\cos\\theta}{r}\\end{pmatrix}$",
+   "p": [
+    "$\\begin{pmatrix}\\cos\\theta&\\sin\\theta\\\\-r\\sin\\theta&r\\cos\\theta\\end{pmatrix}$",
+    "$\\begin{pmatrix}\\cos\\theta&-\\sin\\theta\\\\\\dfrac{\\sin\\theta}{r}&\\dfrac{\\cos\\theta}{r}\\end{pmatrix}$",
+    "$\\begin{pmatrix}\\cos\\theta&\\sin\\theta\\\\-\\dfrac{\\sin\\theta}{r^2}&\\dfrac{\\cos\\theta}{r^2}\\end{pmatrix}$"
+   ]
+  },
+  {
+   "id": "106",
+   "d": 3,
+   "q": "Pour $F(r,\\theta)=f(r\\cos\\theta,r\\sin\\theta)$, que valent $F_r'$ et $F_\\theta'$ ?",
+   "a": "$F_r'=\\cos\\theta f_x'+\\sin\\theta f_y'$ et $F_\\theta'=-r\\sin\\theta f_x'+r\\cos\\theta f_y'$",
+   "p": [
+    "$F_r'=r\\cos\\theta f_x'+r\\sin\\theta f_y'$ et $F_\\theta'=-\\sin\\theta f_x'+\\cos\\theta f_y'$",
+    "$F_r'=\\cos\\theta f_x'-\\sin\\theta f_y'$ et $F_\\theta'=r\\sin\\theta f_x'+r\\cos\\theta f_y'$",
+    "$F_r'=-r\\sin\\theta f_x'+r\\cos\\theta f_y'$ et $F_\\theta'=\\cos\\theta f_x'+\\sin\\theta f_y'$"
+   ]
+  },
+  {
+   "id": "107",
+   "d": 3,
+   "q": "Jacobien du changement de variables $x=u+v$, $y=u-v$ ?",
+   "a": "$-2$ (constant, car le changement est affine)",
+   "p": [
+    "$2$",
+    "$0$",
+    "$1$ (c'est une rotation)"
+   ]
+  },
+  {
+   "id": "108",
+   "d": 2,
+   "q": "Écriture symbolique de la différentielle $df$ ?",
+   "a": "$df=\\left(h\\dfrac{\\partial}{\\partial x}+k\\dfrac{\\partial}{\\partial y}\\right)f$",
+   "p": [
+    "$df=\\left(\\dfrac{\\partial}{\\partial x}+\\dfrac{\\partial}{\\partial y}\\right)f$",
+    "$df=\\left(k\\dfrac{\\partial}{\\partial x}+h\\dfrac{\\partial}{\\partial y}\\right)f$",
+    "$df=h\\dfrac{\\partial f}{\\partial x}\\cdot k\\dfrac{\\partial f}{\\partial y}$"
+   ]
+  },
+  {
+   "id": "109",
+   "d": 2,
+   "q": "Qu'est-ce qu'une fonction $n$ fois différentiable ?",
+   "a": "Une fonction sur un ouvert $U$ dont les dérivées partielles jusqu'à l'ordre $n-1$ sont toutes différentiables",
+   "p": [
+    "Une fonction dont les dérivées partielles d'ordre $n$ existent seulement",
+    "Une fonction dont les dérivées partielles jusqu'à l'ordre $n$ sont continues en un seul point",
+    "Une fonction dont la différentielle est $n$ fois nulle"
+   ]
+  },
+  {
+   "id": "110",
+   "d": 3,
+   "q": "Différentielle d'ordre $n$, $d^nf$ ?",
+   "a": "$d^nf=\\left(h\\dfrac{\\partial}{\\partial x}+k\\dfrac{\\partial}{\\partial y}\\right)^nf$, polynôme homogène de degré $n$ en $h$ et $k$",
+   "p": [
+    "$d^nf=h^n\\dfrac{\\partial^nf}{\\partial x^n}+k^n\\dfrac{\\partial^nf}{\\partial y^n}$",
+    "$d^nf=n\\,df$",
+    "$d^nf=\\left(h\\dfrac{\\partial}{\\partial x}+k\\dfrac{\\partial}{\\partial y}\\right)^nf$, polynôme homogène de degré $n$ en $x$ et $y$"
+   ]
+  },
+  {
+   "id": "111",
+   "d": 3,
+   "q": "Développement de $d^2f=\\left(h\\dfrac{\\partial}{\\partial x}+k\\dfrac{\\partial}{\\partial y}\\right)^2f$ ?",
+   "a": "$h^2f_{xx}''+2hk\\,f_{xy}''+k^2f_{yy}''$",
+   "p": [
+    "$h^2f_{xx}''+hk\\,f_{xy}''+k^2f_{yy}''$",
+    "$h^2f_{xx}''+k^2f_{yy}''$",
+    "$h^2f_{xx}''+2hk\\,f_{xy}''-k^2f_{yy}''$"
+   ]
+  },
+  {
+   "id": "112",
+   "d": 2,
+   "q": "Hypothèse de la formule de Taylor à l'ordre $n$ en $m_0$ ?",
+   "a": "Dérivées partielles jusqu'à l'ordre $n+1$ continues dans un ouvert $U$ contenant $m_0$",
+   "p": [
+    "Dérivées partielles jusqu'à l'ordre $n$ existantes en $m_0$ seulement",
+    "Dérivées partielles d'ordre $n+1$ existantes, mais pas nécessairement continues",
+    "Dérivées partielles d'ordre $n$ continues en $m_0$ uniquement"
+   ]
+  },
+  {
+   "id": "113",
+   "d": 4,
+   "q": "Formule de Taylor (reste de Lagrange) à l'ordre $n$ ?",
+   "a": "$f(x_0+h,y_0+k)=f(x_0,y_0)+\\sum_{j=1}^n\\dfrac{1}{j!}d^jf(x_0,y_0)+\\dfrac{1}{(n+1)!}d^{n+1}f(x_0+\\theta h,y_0+\\theta k)$, $\\theta\\in[0,1]$",
+   "p": [
+    "$f(x_0+h,y_0+k)=f(x_0,y_0)+\\sum_{j=1}^n\\dfrac{1}{j!}d^jf(x_0,y_0)+\\dfrac{1}{(n+1)!}d^{n+1}f(x_0,y_0)$",
+    "$f(x_0+h,y_0+k)=f(x_0,y_0)+\\sum_{j=1}^nd^jf(x_0,y_0)+\\dfrac{1}{(n+1)!}d^{n+1}f(x_0+\\theta h,y_0+\\theta k)$",
+    "$f(x_0+h,y_0+k)=f(x_0,y_0)+\\sum_{j=1}^n\\dfrac{1}{j!}d^jf(x_0,y_0)+\\dfrac{1}{n!}d^{n+1}f(x_0+\\theta h,y_0+\\theta k)$"
+   ]
+  },
+  {
+   "id": "114",
+   "d": 3,
+   "q": "Développement de Taylor à l'ordre 2 d'une fonction deux fois différentiable ?",
+   "a": "$f(x_0,y_0)+hf_x'+kf_y'+\\dfrac12\\left(h^2f_{xx}''+2hk\\,f_{xy}''+k^2f_{yy}''\\right)+o\\big((|h|+|k|)^2\\big)$",
+   "p": [
+    "$f(x_0,y_0)+hf_x'+kf_y'+h^2f_{xx}''+2hk\\,f_{xy}''+k^2f_{yy}''+o\\big((|h|+|k|)^2\\big)$",
+    "$f(x_0,y_0)+hf_x'+kf_y'+\\dfrac12\\left(h^2f_{xx}''+hk\\,f_{xy}''+k^2f_{yy}''\\right)+o\\big((|h|+|k|)^2\\big)$",
+    "$f(x_0,y_0)+hf_y'+kf_x'+\\dfrac12\\left(h^2f_{xx}''+2hk\\,f_{xy}''+k^2f_{yy}''\\right)+o\\big((|h|+|k|)^2\\big)$"
+   ]
+  },
+  {
+   "id": "115",
+   "d": 2,
+   "q": "Notations de Monge ?",
+   "a": "$p=f_x',\\ q=f_y',\\ r=f_{xx}'',\\ s=f_{xy}'',\\ t=f_{yy}''$ (en $(x_0,y_0)$)",
+   "p": [
+    "$p=f_x',\\ q=f_y',\\ r=f_{yy}'',\\ s=f_{xy}'',\\ t=f_{xx}''$",
+    "$p=f_{xx}'',\\ q=f_{yy}'',\\ r=f_x',\\ s=f_y',\\ t=f_{xy}''$",
+    "$p=f_x',\\ q=f_{xx}'',\\ r=f_y',\\ s=f_{yy}'',\\ t=f_{xy}''$"
+   ]
+  },
+  {
+   "id": "116",
+   "d": 3,
+   "q": "Taylor d'ordre 2 avec les notations de Monge ?",
+   "a": "$f(x_0,y_0)+ph+qk+\\dfrac12\\left(rh^2+2shk+tk^2\\right)+o\\big((|h|+|k|)^2\\big)$",
+   "p": [
+    "$f(x_0,y_0)+ph+qk+\\dfrac12\\left(rh^2+shk+tk^2\\right)+o\\big((|h|+|k|)^2\\big)$",
+    "$f(x_0,y_0)+ph+qk+rh^2+2shk+tk^2+o\\big((|h|+|k|)^2\\big)$",
+    "$f(x_0,y_0)+ph+qk+\\dfrac12\\left(ph^2+2qhk+rk^2\\right)+o\\big((|h|+|k|)^2\\big)$"
+   ]
+  },
+  {
+   "id": "117",
+   "d": 2,
+   "q": "Que représente le développement de Taylor d'ordre 1, $f(x_0,y_0)+ph+qk$ ?",
+   "a": "L'approximation affine de $f$ : le plan tangent en $m_0$",
+   "p": [
+    "L'approximation de $f$ par une parabole",
+    "La ligne de niveau passant par $m_0$",
+    "Le gradient de $f$ en $m_0$"
+   ]
+  },
+  {
+   "id": "118",
+   "d": 3,
+   "q": "Taylor d'ordre 2 de $f(x,y)=x^2y$ en $(1,1)$ ?",
+   "a": "$f(1+h,1+k)\\approx1+2h+k+h^2+2hk$",
+   "p": [
+    "$f(1+h,1+k)\\approx1+2h+k+2h^2+2hk$",
+    "$f(1+h,1+k)\\approx1+h+2k+h^2+hk$",
+    "$f(1+h,1+k)\\approx1+2h+k+h^2+hk$"
+   ]
+  },
+  {
+   "id": "119",
+   "d": 1,
+   "q": "Fonction homogène de degré $k$ ?",
+   "a": "$f(\\lambda x,\\lambda y)=\\lambda^kf(x,y)$",
+   "p": [
+    "$f(\\lambda x,\\lambda y)=k\\lambda f(x,y)$",
+    "$f(x+\\lambda,y+\\lambda)=f(x,y)+\\lambda^k$",
+    "$f(\\lambda x,\\lambda y)=\\lambda f(x,y)^k$"
+   ]
+  },
+  {
+   "id": "120",
+   "d": 2,
+   "q": "Extrema en $0$ d'un polynôme homogène de degré 1, $f=ax+by$ ?",
+   "a": "Aucun extremum en $0$",
+   "p": [
+    "Un minimum en $0$",
+    "Un maximum en $0$ si $a\\lt0$",
+    "Un extremum non strict en $0$"
+   ]
+  },
+  {
+   "id": "121",
+   "d": 2,
+   "q": "Pour $f=ax^2+2bxy+cy^2$, que vaut $\\Delta$ ?",
+   "a": "$\\Delta=4(b^2-ac)$",
+   "p": [
+    "$\\Delta=b^2-4ac$",
+    "$\\Delta=4(ac-b^2)$",
+    "$\\Delta=2b^2-ac$"
+   ]
+  },
+  {
+   "id": "122",
+   "d": 3,
+   "q": "Pour $f=ax^2+2bxy+cy^2$ avec $\\Delta\\lt0$, que se passe-t-il en $0$ ?",
+   "a": "Extremum : maximum si $c\\lt0$, minimum si $c\\gt0$",
+   "p": [
+    "Maximum si $c\\gt0$, minimum si $c\\lt0$",
+    "Pas d'extremum",
+    "Extremum non strict"
+   ]
+  },
+  {
+   "id": "123",
+   "d": 3,
+   "q": "Pour $f=ax^2+2bxy+cy^2$ avec $\\Delta=0$, que se passe-t-il en $0$ ?",
+   "a": "Extremum non strict en $0$",
+   "p": [
+    "Aucun extremum en $0$",
+    "Extremum strict en $0$",
+    "On ne peut pas conclure"
+   ]
+  },
+  {
+   "id": "124",
+   "d": 3,
+   "q": "Pour $f=ax^2+2bxy+cy^2$ avec $\\Delta\\gt0$, que se passe-t-il en $0$ ?",
+   "a": "$f$ change de signe : pas d'extremum en $0$ (col)",
+   "p": [
+    "Minimum strict en $0$",
+    "Maximum strict en $0$",
+    "Extremum non strict en $0$"
+   ]
+  },
+  {
+   "id": "125",
+   "d": 2,
+   "q": "Condition nécessaire d'extremum local en $m_0$ (fonction différentiable sur un ouvert) ?",
+   "a": "$\\vec{\\nabla f}(m_0)=\\vec{0}$",
+   "p": [
+    "$\\vec{\\nabla f}(m_0)\\ne\\vec{0}$",
+    "$f(m_0)=0$",
+    "$f_{xx}''(m_0)=f_{yy}''(m_0)=0$"
+   ]
+  },
+  {
+   "id": "126",
+   "d": 1,
+   "q": "Qu'appelle-t-on point critique de $f$ ?",
+   "a": "Un point $m_0$ tel que $\\vec{\\nabla f}(m_0)=\\vec{0}$",
+   "p": [
+    "Un point où $f$ est discontinue",
+    "Un point où $f$ est maximale",
+    "Un point où $f(m_0)=0$"
+   ]
+  },
+  {
+   "id": "127",
+   "d": 2,
+   "q": "$\\vec{\\nabla f}(m_0)=\\vec{0}$ suffit-il pour avoir un extremum en $m_0$ ?",
+   "a": "Non : un point critique peut être un col (ex. $z=xy$ en $0$)",
+   "p": [
+    "Oui, c'est une condition suffisante",
+    "Oui, si $f$ est de classe $\\mathcal{C}^1$",
+    "Oui, pour les fonctions de deux variables"
+   ]
+  },
+  {
+   "id": "128",
+   "d": 3,
+   "q": "En un point critique, si $\\Delta=s^2-rt\\gt0$ ?",
+   "a": "Pas d'extremum : c'est un col",
+   "p": [
+    "Il y a un minimum",
+    "Il y a un maximum",
+    "Il y a un extremum non strict"
+   ]
+  },
+  {
+   "id": "129",
+   "d": 3,
+   "q": "En un point critique, si $\\Delta=s^2-rt\\lt0$ ?",
+   "a": "Il y a un extremum : maximum si $d^2f\\lt0$, minimum si $d^2f\\gt0$",
+   "p": [
+    "Il y a un extremum : maximum si $d^2f\\gt0$, minimum si $d^2f\\lt0$",
+    "Il n'y a pas d'extremum : c'est un col",
+    "On ne peut pas conclure"
+   ]
+  },
+  {
+   "id": "130",
+   "d": 3,
+   "q": "En un point critique, si $\\Delta=s^2-rt=0$ ?",
+   "a": "Le test du second ordre ne conclut pas : il faut étudier autrement",
+   "p": [
+    "C'est toujours un minimum",
+    "C'est toujours un col",
+    "C'est toujours un maximum"
+   ]
+  },
+  {
+   "id": "131",
+   "d": 2,
+   "q": "Nature de l'origine pour $z=xy$ ?",
+   "a": "Col : $\\vec{\\nabla f}=\\vec0$, plan tangent horizontal, mais $f$ monte dans une direction et descend dans l'autre",
+   "p": [
+    "Minimum strict : le plan tangent est horizontal",
+    "Maximum strict : le plan tangent est horizontal",
+    "Ce n'est pas un point critique"
+   ]
+  },
+  {
+   "id": "132",
+   "d": 2,
+   "q": "Nature de l'origine pour $z=x^2+y^2$ ?",
+   "a": "Minimum strict (sommet inférieur du paraboloïde)",
+   "p": [
+    "Col",
+    "Maximum strict",
+    "Extremum non strict"
+   ]
+  },
+  {
+   "id": "133",
+   "d": 4,
+   "q": "Pour $f(x,y)=x^2-2x+y^2+4y$, quel est l'unique point critique et sa nature ?",
+   "a": "$(1,-2)$ : minimum local",
+   "p": [
+    "$(1,2)$ : minimum local",
+    "$(1,-2)$ : col",
+    "$(-1,2)$ : maximum local"
+   ]
+  },
+  {
+   "id": "134",
+   "d": 4,
+   "q": "Pour $f(x,y)=x^3+y^3-3xy$, quels sont les points critiques et leur nature ?",
+   "a": "$(0,0)$ : col ; $(1,1)$ : minimum local",
+   "p": [
+    "$(0,0)$ : minimum local ; $(1,1)$ : col",
+    "$(0,0)$ : col ; $(1,1)$ : maximum local",
+    "$(1,1)$ et $(-1,-1)$ : minima locaux"
+   ]
+  },
+  {
+   "id": "135",
+   "d": 2,
+   "q": "Qu'appelle-t-on extremum sous contraintes (ou lié) ?",
+   "a": "Un extremum d'une fonction de $n$ variables liées par $p\\lt n$ contraintes",
+   "p": [
+    "Un extremum d'une fonction de $n$ variables liées par $p\\gt n$ contraintes",
+    "Un extremum atteint sur le bord du domaine de définition",
+    "Un extremum d'une fonction dont les dérivées partielles sont liées"
+   ]
+  },
+  {
+   "id": "136",
+   "d": 3,
+   "q": "Extremum de $f(x,y)$ sous $g(x,y)=0$ : quelle condition sur les gradients ?",
+   "a": "$\\vec{\\nabla f}$ et $\\vec{\\nabla g}$ colinéaires : $\\begin{vmatrix}f_x'&g_x'\\\\f_y'&g_y'\\end{vmatrix}=0$, en plus de $g=0$",
+   "p": [
+    "$\\vec{\\nabla f}$ et $\\vec{\\nabla g}$ orthogonaux : $f_x'g_x'+f_y'g_y'=0$, en plus de $g=0$",
+    "$\\vec{\\nabla f}=\\vec0$ et $g=0$",
+    "$\\vec{\\nabla g}=\\vec0$ seulement"
+   ]
+  },
+  {
+   "id": "137",
+   "d": 3,
+   "q": "Interprétation géométrique de $\\vec{\\nabla f}=\\lambda\\vec{\\nabla g}$ au point extrémal ?",
+   "a": "La ligne de niveau de $f$ est tangente à la courbe $g=0$ en ce point",
+   "p": [
+    "La ligne de niveau de $f$ coupe la courbe $g=0$ à angle droit",
+    "Les fonctions $f$ et $g$ prennent la même valeur en ce point",
+    "La courbe $g=0$ est une ligne de niveau de $f$"
+   ]
+  },
+  {
+   "id": "138",
+   "d": 2,
+   "q": "Comment appelle-t-on le réel $\\lambda$ dans $\\vec{\\nabla f}=\\lambda\\vec{\\nabla g}$ ?",
+   "a": "Un multiplicateur de Lagrange",
+   "p": [
+    "Un discriminant",
+    "Un jacobien",
+    "Un multiplicateur de Monge"
+   ]
+  },
+  {
+   "id": "139",
+   "d": 3,
+   "q": "Comment déterminer la nature d'un extremum de $f$ sous la contrainte $g=0$ ?",
+   "a": "Étudier le signe de $d^2(f-\\lambda g)$ sur la droite orthogonale au gradient ($\\vec{\\nabla f}=\\lambda\\vec{\\nabla g}$)",
+   "p": [
+    "Étudier le signe de $d^2f$ sur tout le plan",
+    "Étudier le signe de $df-\\lambda\\,dg$",
+    "Étudier le signe de $d^2g$ seul"
+   ]
+  },
+  {
+   "id": "140",
+   "d": 3,
+   "q": "Multiplicateurs de Lagrange (cas général, $p$ contraintes $g_i=0$) : condition sur $\\vec{\\nabla f}$ ?",
+   "a": "$\\vec{\\nabla f}=\\displaystyle\\sum_{i=1}^p\\lambda_i\\vec{\\nabla g_i}$",
+   "p": [
+    "$\\vec{\\nabla f}\\cdot\\vec{\\nabla g_i}=\\lambda_i$ pour tout $i$",
+    "$\\vec{\\nabla f}=\\displaystyle\\sum_{i=1}^p\\lambda_i\\,g_i$",
+    "$f=\\displaystyle\\sum_{i=1}^p\\lambda_i\\vec{\\nabla g_i}$"
+   ]
+  },
+  {
+   "id": "141",
+   "d": 3,
+   "q": "Avec $n$ variables et $p$ contraintes, quel système résout-on avec les multiplicateurs de Lagrange ?",
+   "a": "$n+p$ équations à $n+p$ inconnues (les $n$ coordonnées et les $p$ multiplicateurs)",
+   "p": [
+    "$n$ équations à $n$ inconnues",
+    "$n-p$ équations à $n-p$ inconnues",
+    "$n+p$ équations à $n$ inconnues"
+   ]
+  },
+  {
+   "id": "142",
+   "d": 4,
+   "q": "Nature d'un point extrémal sous contraintes (cas général) ?",
+   "a": "On étudie la forme quadratique $Q=d^2f-\\sum\\lambda_i\\,d^2g_i$",
+   "p": [
+    "On étudie la forme quadratique $Q=d^2f+\\sum d^2g_i$",
+    "On étudie le signe de $\\vec{\\nabla f}-\\sum\\lambda_i\\vec{\\nabla g_i}$",
+    "On étudie seulement $d^2f$, sans les contraintes"
+   ]
+  },
+  {
+   "id": "143",
+   "d": 3,
+   "q": "Extremum de $f(x,y)=xy$ sous la contrainte $x+y=2$ ?",
+   "a": "Au point $(1,1)$, valeur $1$ : maximum",
+   "p": [
+    "Au point $(1,1)$, valeur $1$ : minimum",
+    "Aux points $(2,0)$ et $(0,2)$, valeur $0$ : maximum",
+    "Au point $(1,1)$, valeur $2$ : maximum"
+   ]
+  },
+  {
+   "id": "144",
+   "d": 3,
+   "q": "Extremum de $f(x,y)=x^2+y^2$ sous la contrainte $x+y=2$ ?",
+   "a": "Au point $(1,1)$, valeur $2$ : minimum",
+   "p": [
+    "Au point $(1,1)$, valeur $2$ : maximum",
+    "Aux points $(2,0)$ et $(0,2)$, valeur $4$ : minimum",
+    "Au point $(1,1)$, valeur $1$ : minimum"
+   ]
+  }
+ ]
+}
