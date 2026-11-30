@@ -1,6 +1,6 @@
 # MathQuest — mise en route
 
-1. **Supabase** : crée un projet gratuit, ouvre *SQL Editor*, colle `supabase.sql`, Run.
+1. **Supabase** : crée un projet gratuit, ouvre *SQL Editor*, colle `supabase.sql`, Run. (Le script est rejouable sans risque : même commande pour une base neuve ou pour mettre à niveau une base existante, les joueurs sont conservés.)
 2. *Project Settings > API* : copie l'URL et la clé **anon public** dans `index.html` (objet `SB`, en haut du script).
 3. **GitHub** : crée un dépôt, dépose ces fichiers, *Settings > Pages* > branche `main`, dossier `/ (root)`. Le jeu est en ligne à l'adresse affichée.
    (Sans clés Supabase, le jeu marche en mode local pour tester.)
@@ -14,8 +14,17 @@ Dépose un fichier dans `content/` et ajoute son nom dans `content/index.json`.
 ```
 `d` = difficulté 1 à 5 · `p` = mauvaises réponses plausibles (erreurs classiques). Dans le JSON, écris `\\` pour chaque `\` de LaTeX.
 
-## Limites de cette v1
-- Le PIN (haché) et le score sont lisibles et modifiables par un joueur technique : OK entre élèves, pas pour un concours.
+## Sécurité (v1.14)
+- **Plus d'accès direct à la table `joueurs`** depuis le navigateur : tout passe par des fonctions SQL (`mq_register`, `mq_login`, `mq_resume`, `mq_save`, `mq_logout`). Les anciennes politiques ouvertes sont supprimées.
+- **PIN vérifié côté serveur**, stocké en bcrypt, jamais renvoyé au navigateur. Après connexion, le navigateur garde un **jeton de session** (90 jours, révoqué à la déconnexion), pas le PIN. Modifier un compte exige le jeton de ce compte.
+- **Création de compte** : PIN obligatoire de 4 chiffres, saisi deux fois (œil pour l'afficher). Les anciens comptes **sans PIN** continuent de fonctionner sans PIN ; les anciens PIN (SHA-256) sont convertis en bcrypt à la première connexion avec leur PIN (les élèves déjà connectés devront le retaper une fois).
+- **Anti-essais en boucle** : 5 PIN faux sur un pseudo = blocage de 15 minutes pour ce pseudo (effet de bord : quelqu'un peut bloquer le compte d'un camarade pendant 15 min).
+- **Classement** : lu via la vue `classement`, qui n'expose ni PIN, ni rubis, ni codes promo, ni historiques.
+- `supabase_retour_arriere.sql` annule tout (à utiliser avec l'ancien `index.html`).
+
+## Limites
+- Un joueur peut encore modifier **son propre** score ou ses rubis (plafonds côté serveur et codes promo/rubis côté serveur : prochaine étape). Un compte sans PIN reste ouvert à qui connaît le pseudo.
+- La création de comptes n'est pas limitée en nombre.
 - Supabase gratuit met le projet en pause après ~7 jours sans activité (reprise en un clic dans le tableau de bord).
 
 ## Codes promo (rubis)

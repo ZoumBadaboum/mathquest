@@ -63,6 +63,8 @@ body{font-family:'Bricolage Grotesque',system-ui,sans-serif;color:var(--ink);bac
 select{font:inherit;width:100%;padding:10px;border:2px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);margin-bottom:8px}
 .chk{display:flex;align-items:center;gap:8px;padding:5px 0;cursor:pointer}.chk.off{opacity:.5}input[type=checkbox]{width:20px;height:20px;padding:0;margin:0;accent-color:var(--blue);flex:none}
 .lock{opacity:.55;border-style:dashed;box-shadow:none;text-align:center}
+.pw{position:relative;margin:4px 0}.pw input{margin:0;padding-right:48px}.eye{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:none;border:0;border-radius:8px;color:var(--mut);cursor:pointer;padding:0}.eye:hover,.eye:focus-visible{background:var(--hl);color:#1c2340;outline:0}
+.atabs{display:flex;gap:6px;margin:12px 0 0}.atabs .btn{flex:1;margin:0}.afm label{display:block;font-weight:700;margin-top:8px}.afm .err{min-height:1.4em;margin:8px 0}
 footer{margin:28px 0 8px;text-align:center;font-size:.8rem;color:var(--mut)}.lnk{font:inherit;background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer}
 h1{font-size:2.2rem;font-weight:800;margin:.2em 0}h2{margin:.6em 0 .3em}
 .card{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:16px;margin:12px 0;box-shadow:4px 4px 0 var(--ink)}
@@ -84,7 +86,7 @@ td,th{padding:6px;text-align:left}table{width:100%;border-collapse:collapse}tr.m
 // ====== À REMPLIR : Supabase > Project Settings > API ======
 const SB={url:"https://djgbptxrgzjmvozilpou.supabase.co",key:"sb_publishable_n0T6saUF3tmygA3u2a-1OQ_6G-imFxD"}; // ex: url:"https://xxxx.supabase.co", key:"clé anon public"
 // ===========================================================
-const VERSION='1.13.1 · 29/11/2026',MASTER=3; // MASTER = niveau de boîte à atteindre pour qu'une carte soit maîtrisée
+const VERSION='1.14.0 · 30/11/2026',MASTER=3; // MASTER = niveau de boîte à atteindre pour qu'une carte soit maîtrisée
 const A=document.getElementById('app'),day=()=>Math.floor(Date.now()/864e5);
 const wk=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toISOString().slice(0,10)};
 const lvl=x=>Math.floor(Math.sqrt(x/50))+1,need=l=>50*(l-1)*(l-1);
@@ -96,7 +98,8 @@ const R=(h,w)=>{A.className=w?'':'n';A.innerHTML=h;renderMathInElement(A,{delimi
 let QCM=[],EXOS=[],AU=[],AUT=[],AUTO={},xfil='',QB={},nm=0,ev=false,P=null,packs=[],ALL=[],Q=[],qi=0,combo=0,gained=0,good=0,cur=null;
 
 async function api(path,m='GET',b,h={}){const r=await fetch(SB.url+'/rest/v1/'+path,{method:m,body:b&&JSON.stringify(b),headers:{apikey:SB.key,...(SB.key.startsWith('eyJ')?{Authorization:'Bearer '+SB.key}:{}),'Content-Type':'application/json',...h}});if(!r.ok)throw new Error(r.status+' '+await r.text());return r.status===204?null:r.json().catch(()=>null)}
-async function save(){try{if(SB.url)await api('joueurs','POST',P,{Prefer:'resolution=merge-duplicates'});else localStorage['p_'+P.pseudo]=JSON.stringify(P)}catch{}}
+const rpc=(f,b)=>api('rpc/'+f,'POST',b);let TOK='';
+async function save(){try{if(SB.url){const r=await rpc('mq_save',{p_pseudo:P.pseudo,p_token:TOK,p_xp:Math.round(P.xp)||0,p_xp_semaine:Math.round(P.xp_semaine)||0,p_semaine:P.semaine,p_progression:P.progression});if(r&&r.ok===false&&r.err==='session')lost()}else localStorage['p_'+P.pseudo]=JSON.stringify(P)}catch{}}
 
 async function boot(){
   try{const idx=await (await fetch('content/index.json')).json();packs=await Promise.all(idx.map(f=>fetch('content/'+f).then(r=>r.json())))}catch{A.textContent='Contenu introuvable (content/index.json).';return}
@@ -104,22 +107,48 @@ async function boot(){
   [QCM,EXOS,FIG,AUTO]=await Promise.all(['qcm_bac.json','exos_bac.json','figures.json','automatismes.json'].map((f,i)=>fetch('content/'+f).then(r=>r.ok?r.json():i<2?[]:{}).catch(()=>i<2?[]:{})));
   [QCM,EXOS].forEach(L=>L.forEach(q=>q.ch=[...new Set(q.ch.map(c=>ALIAS[c]||c))]));figs(QCM,'q');figs(EXOS,'h');
   AUT=AUTO.themes||[];AU=(AUTO.q||[]).map(q=>{const t=AUT.find(x=>x.c===q.c)||{};return {...q,reg:'Semaine '+t.w+' · '+(t.k||q.c)+' – '+t.t}});
-  const me=JSON.parse(localStorage.me||'null');
-  if(me&&await login(me.pseudo,me.pin,true))return;
+  let me=null;try{me=JSON.parse(localStorage.me||'null')}catch{}
+  if(me&&me.pseudo){let r=null;
+    try{if(SB.url){if(me.tok)r=await rpc('mq_resume',{p_pseudo:me.pseudo,p_token:me.tok});else if(me.pin==='')r=await rpc('mq_login',{p_pseudo:me.pseudo})} // ancien compte sans PIN : reconnexion silencieuse
+      else{const row=JSON.parse(localStorage['p_'+me.pseudo]||'null');if(row&&(row.pin||'')===(me.pin||''))r={ok:true,player:row,token:''}}}catch{}
+    if(r&&r.ok){await enter(r);return}
+    if(SB.url&&me.pin)return loginView('Mise à jour de sécurité : reconnecte-toi une fois avec ton PIN.','in',me.pseudo); // ancienne session (haché de PIN) : on redemande le PIN
+    if(SB.url&&me.tok)return loginView('Session expirée, reconnecte-toi.','in',me.pseudo)}
   loginView();
 }
-function loginView(e=''){R(`<h1>MathQuest</h1><p class="mut">Révise ton cours en gagnant de l'XP.</p><div class="card"><b>Ton pseudo</b><input id="ps" maxlength="20" autocomplete="off" placeholder="ex : Gauss"><b>Code PIN (4 chiffres, facultatif)</b><input id="pn" inputmode="numeric" maxlength="4" placeholder="ex : 0000"><p class="err">${e}</p><button class="btn" onclick="go()">Jouer</button><p class="mut">Pseudo existant : retape-le (et ton PIN s'il en a un) pour retrouver ta progression. N'utilise pas ton vrai nom.</p><p class="mut">MathQuest v${VERSION}</p>${SB.url?'':'<p class="mut">Mode local : Supabase n\'est pas configuré, la progression reste sur cet appareil.</p>'}</div>`);
-  window.go=async()=>{const ps=ps_.value.trim(),pn=pn_.value.trim();if(!ps)return loginView('Choisis un pseudo.');const h=pn?await sha(ps.toLowerCase()+pn):'';if(!await login(ps,h))loginView(window.lastErr?'Erreur serveur : '+window.lastErr:'PIN incorrect.')}
-  window.ps_=document.getElementById('ps');window.pn_=document.getElementById('pn');
-}
-async function login(ps,h,silent){
-  let row=null;
-  try{row=SB.url?(await api('joueurs?pseudo=eq.'+encodeURIComponent(ps)+'&select=*'))[0]:JSON.parse(localStorage['p_'+ps]||'null')}catch(e){window.lastErr=String(e.message||e);return false}
-  if(row){if(row.pin&&row.pin!==h)return false;P=row}else P={pseudo:ps,pin:h,xp:0,xp_semaine:0,semaine:wk(),progression:{}};
-  if(P.semaine!==wk()){P.semaine=wk();P.xp_semaine=0}
-  localStorage.me=JSON.stringify({pseudo:ps,pin:h});await save();home();return true
-}
-function out(){localStorage.removeItem('me');P=null;bar();loginView()}
+const MSG={inconnu:"Ce pseudo n'existe pas. Crée un compte.",pin:'PIN incorrect.',pris:'Ce pseudo est déjà pris, choisis-en un autre.',pseudo:'Choisis un pseudo de 1 à 20 caractères.',pseudo_car:'Le pseudo ne peut pas contenir < > & " \' \\.',pin_format:'Le PIN doit faire exactement 4 chiffres.',session:'Session expirée, reconnecte-toi.'};
+const EYE0='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE1='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+function eye(b){const i=b.previousElementSibling,s=i.type==='password';i.type=s?'text':'password';b.setAttribute('aria-pressed',s);b.setAttribute('aria-label',s?'Masquer le PIN':'Afficher le PIN');b.innerHTML=s?EYE1:EYE0}
+const pwf=(id,ph,reg)=>`<div class="pw"><input id="${id}" type="password" inputmode="numeric" autocomplete="${reg?'new-password':'current-password'}" maxlength="${reg?4:20}" ${reg?'pattern="[0-9]{4}" oninput="this.value=this.value.replace(/\\D/g,\'\')"':''} placeholder="${ph}"><button type="button" class="eye" onclick="eye(this)" aria-label="Afficher le PIN" aria-pressed="false">${EYE0}</button></div>`;
+const eh=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function loginView(e='',mode='in',ps=''){const reg=mode==='reg';
+  R(`<h1>MathQuest</h1><p class="mut">Révise ton cours en gagnant de l'XP.</p><div class="atabs"><button class="btn ${reg?'alt':''}" aria-pressed="${!reg}" onclick="loginView('','in',ps_.value)">Se connecter</button><button class="btn ${reg?'':'alt'}" aria-pressed="${reg}" onclick="loginView('','reg',ps_.value)">Créer un compte</button></div>
+<form class="card afm" novalidate onsubmit="go();return false"><label for="ps">Ton pseudo</label><input id="ps" maxlength="20" autocomplete="username" autocapitalize="off" placeholder="ex : Gauss" value="${eh(ps)}">
+${reg?`<label for="pn">Choisis un code PIN (4 chiffres)</label>${pwf('pn','ex : 0000',1)}<label for="pc">Confirme ton PIN</label>${pwf('pc','Retape ton PIN',1)}`
+:`<label for="pn">Code PIN</label>${pwf('pn','Ton PIN (laisse vide si ton compte n\'en a pas)',0)}`}
+<p class="err" role="alert">${eh(e)}</p><button class="btn" id="gob">${reg?'Créer mon compte':'Se connecter'}</button>
+<p class="mut">${reg?'Choisis un pseudo qui n\'est pas ton vrai nom. Retiens bien ton PIN : il n\'y a pas de récupération possible.':'Retape ton pseudo et ton PIN pour retrouver ta progression. Pas encore de compte ? Clique sur « Créer un compte ».'}</p><p class="mut">MathQuest v${VERSION}</p>${SB.url?'':'<p class="mut">Mode local : Supabase n\'est pas configuré, la progression reste sur cet appareil.</p>'}</form>`);
+  window.ps_=document.getElementById('ps');window.pn_=document.getElementById('pn');window.pc_=document.getElementById('pc');
+  window.go=async()=>{const ps=ps_.value.trim(),pn=pn_.value.trim(),bad=m=>loginView(m,mode,ps);
+    if(!ps)return bad(MSG.pseudo);
+    if(reg){if(/[<>&"'\\\u0000-\u001f]/.test(ps))return bad(MSG.pseudo_car);if(!/^\d{4}$/.test(pn))return bad(MSG.pin_format);if(pn!==pc_.value.trim())return bad('Les deux PIN ne sont pas identiques.')}
+    document.getElementById('gob').disabled=true;let r;
+    try{r=await auth(reg,ps,pn)}catch(x){return bad('Erreur serveur : '+String(x.message||x).slice(0,160))}
+    if(r&&r.ok)return enter(r);
+    bad(r&&r.err==='verrou'?`Trop d'essais. Réessaie dans ${r.reste||15} min.`:MSG[r&&r.err]||'Erreur inconnue.')}}
+// Création / connexion. Avec Supabase : tout est vérifié côté serveur (fonctions mq_*). Sans : mode local (test).
+async function auth(reg,ps,pn){
+  if(SB.url)return reg?rpc('mq_register',{p_pseudo:ps,p_pin:pn,p_semaine:wk()}):rpc('mq_login',{p_pseudo:ps,p_pin:pn||null});
+  const h=pn?await sha(ps.toLowerCase()+pn):'';let row=JSON.parse(localStorage['p_'+ps]||'null');
+  if(reg){if(row)return{ok:false,err:'pris'};row={pseudo:ps,pin:h,xp:0,xp_semaine:0,semaine:wk(),progression:{}}}
+  else{if(!row)return{ok:false,err:'inconnu'};if(row.pin&&row.pin!==h)return{ok:false,err:'pin'}}
+  return{ok:true,player:row,token:''}}
+async function enter(r){
+  P=r.player;TOK=r.token||'';if(P.semaine!==wk()){P.semaine=wk();P.xp_semaine=0}
+  localStorage.me=JSON.stringify(SB.url?{pseudo:P.pseudo,tok:TOK}:{pseudo:P.pseudo,pin:P.pin||''});await save();home()}
+function lost(){localStorage.removeItem('me');P=null;TOK='';bar();loginView('Session expirée, reconnecte-toi.')}
+function out(){if(SB.url&&TOK)rpc('mq_logout',{p_pseudo:P.pseudo,p_token:TOK}).catch(()=>{});localStorage.removeItem('me');P=null;TOK='';bar();loginView()}
 function mastered(ch){return ALL.filter(c=>c.ch===ch&&(P.progression[c.id]?.b||0)>=MASTER).length}
 function prog(ch){const c=ALL.filter(x=>x.ch===ch);return Math.round(c.reduce((a,x)=>a+Math.min(MASTER,P.progression[x.id]?.b||0),0)/(MASTER*c.length)*100)}
 function resume(){const s=P.progression._s;ev=s.ev;ALL.forEach(c=>c.again=0);const seen={};Q=s.ids.map(id=>{const c=ALL.find(x=>x.id===id);if(c&&seen[id])c.again=1;seen[id]=1;return c}).filter(Boolean);Q.ch=s.ch;qi=s.qi;combo=s.combo;gained=s.gained;good=s.good;qview()}
@@ -308,7 +337,7 @@ function stats(ch){const L=(P.progression._ev||[]).filter(e=>ch==='all'||e.c===c
 const SORTS=[['fc','Flash cards'],['ds','DS'],['xp','XP']];
 async function board(k){k=k||'xp';
   if(!SB.url)return R(`<button class="btn alt" onclick="home()">← Retour</button><div class="card">Le classement s'active quand Supabase est configuré (voir README).</div>`);
-  let rows=[];try{rows=await api('joueurs?select=pseudo,xp,progression&order=xp.desc&limit=200')}catch{}
+  let rows=[];try{rows=await api('classement?select=pseudo,xp,progression&order=xp.desc&limit=200')}catch{}
   rows=rows.map(r=>{const pr=r.progression||{},ev=pr._ev||[],dk=packs.map(p=>Math.round(100*p.cartes.filter(c=>(pr[p.id+':'+c.id]?.b||0)>=MASTER).length/p.cartes.length));
     return {pseudo:r.pseudo,xp:r.xp,dk,fc:dk.reduce((a,b)=>a+b,0)/(dk.length||1),ds:ev.length?Math.round(ev.reduce((a,e)=>a+e.s,0)/ev.length):null,av:(pr._g&&pr._g.av)||{},st:sk(pr._g)}});
   rows.sort((a,b)=>(b[k]??-1)-(a[k]??-1));const md=['🥇','🥈','🥉'];
