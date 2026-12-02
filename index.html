@@ -86,7 +86,7 @@ td,th{padding:6px;text-align:left}table{width:100%;border-collapse:collapse}tr.m
 // ====== À REMPLIR : Supabase > Project Settings > API ======
 const SB={url:"https://djgbptxrgzjmvozilpou.supabase.co",key:"sb_publishable_n0T6saUF3tmygA3u2a-1OQ_6G-imFxD"}; // ex: url:"https://xxxx.supabase.co", key:"clé anon public"
 // ===========================================================
-const VERSION='1.15.0 · 30/11/2026',MASTER=3; // MASTER = niveau de boîte à atteindre pour qu'une carte soit maîtrisée
+const VERSION='1.16.0 · 30/11/2026',MASTER=3; // MASTER = niveau de boîte à atteindre pour qu'une carte soit maîtrisée
 const A=document.getElementById('app'),day=()=>Math.floor(Date.now()/864e5);
 const wk=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toISOString().slice(0,10)};
 const lvl=x=>Math.floor(Math.sqrt(x/50))+1,need=l=>50*(l-1)*(l-1);
@@ -103,13 +103,15 @@ async function save(){try{if(SB.url){const r=await rpc('mq_save',{p_pseudo:P.pse
 
 // ---- Niveaux : chaque chapitre a un champ "niv" ('p1' par défaut = 1ère, 'enib2a'). Le niveau du joueur est dans progression._g.niv (absent = 1ère).
 // packs / ALL = uniquement ce que voit le joueur connecté ; PK / CARDS = tout le contenu.
+// figures d'une carte : f (avec la question) et fr (révélée après la réponse) ; un nom renvoie à p.figs[nom] (figures partagées du chapitre)
+const rf=(p,l)=>l&&l.length?l.map(x=>typeof x==='string'?(p.figs||{})[x]:x).filter(Boolean):undefined;
 const NIVS=[['p1','1ère'],['enib2a','ENIB 2A']];
 const niv=()=>{const v=P&&P.progression&&P.progression._g&&P.progression._g.niv;return NIVS.some(n=>n[0]===v)?v:'p1'};
 function applyNiv(){const n=niv();packs=PK.filter(p=>(p.niv||'p1')===n);ALL=CARDS.filter(c=>c.niv===n)}
 function setNiv(v){const g=G();if(g.niv!==v){g.niv=v;delete P.progression._s;applyNiv();save();bar()}shop()}
 async function boot(){
   try{const idx=await (await fetch('content/index.json')).json();PK=await Promise.all(idx.map(f=>fetch('content/'+f).then(r=>r.json())))}catch{A.textContent='Contenu introuvable (content/index.json).';return}
-  CARDS=PK.flatMap(p=>p.cartes.map(c=>({...c,ch:p.id,id:p.id+':'+c.id,niv:p.niv||'p1'})));applyNiv();
+  CARDS=PK.flatMap(p=>p.cartes.map(c=>({...c,ch:p.id,id:p.id+':'+c.id,niv:p.niv||'p1',f:rf(p,c.f),fr:rf(p,c.fr)})));applyNiv();
   [QCM,EXOS,FIG,AUTO]=await Promise.all(['qcm_bac.json','exos_bac.json','figures.json','automatismes.json'].map((f,i)=>fetch('content/'+f).then(r=>r.ok?r.json():i<2?[]:{}).catch(()=>i<2?[]:{})));
   [QCM,EXOS].forEach(L=>L.forEach(q=>q.ch=[...new Set(q.ch.map(c=>ALIAS[c]||c))]));figs(QCM,'q');figs(EXOS,'h');
   AUT=AUTO.themes||[];AU=(AUTO.q||[]).map(q=>{const t=AUT.find(x=>x.c===q.c)||{};return {...q,reg:'Semaine '+t.w+' · '+(t.k||q.c)+' – '+t.t}});
@@ -262,7 +264,7 @@ function qbSetup(){const m=qchs(),pf=qpref(),g2=N2CH.filter(c=>m[c]),g1=Object.k
 <div class="card"><b>Première</b>${g1.map(box).join('')}<p class="mut" style="margin:8px 0 0">Seules ${QCM.filter(q=>q.ch.some(c=>!N2CH.includes(c))).length} questions des annales touchent la Première (dont ${QCM.filter(q=>!q.n2).length} vraiment hors niveau 2nde) : le gros de la Première se travaille dans les exos.</p></div><div class="row"><span class="mut" id="qn"></span><button class="btn" id="qgo" onclick="qbStart()">Lancer une série de 10</button></div>`);qbPref(1)}
 function qbStart(){const pf=qpref(),qs=X().qs,rk=q=>q.id in qs?(qs[q.id]?2:1):0,pool=QCM.filter(q=>q.ch.some(c=>pf.ch.includes(c)));if(!pool.length)return;
   QB={Q:shuf(pool).sort((a,b)=>rk(a)-rk(b)).slice(0,10),i:0,good:0,xp:0,combo:0,done:false};qbView()}
-const auFig=q=>q.f?`<div class="figs">${q.f.map(x=>x.tb?`<table class="tb2">${x.tb.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`:`<figure class="fig" role="img" aria-label="${esc(x.fa||q.fa||'Figure')}">${fig(x)}${x.cap?`<figcaption>${x.cap}</figcaption>`:''}</figure>`).join('')}</div>`:'';
+const auFig=q=>q.f?`<div class="figs">${q.f.map(x=>x.tb?`<table class="tb2">${x.tb.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`:`<figure class="fig" role="img" aria-label="${esc(x.fa||q.fa||'Figure')}">${x.svg||fig(x)}${x.cap?`<figcaption>${x.cap}</figcaption>`:''}</figure>`).join('')}</div>`:'';
 function qbView(){const q=QB.Q[QB.i];QB.done=false;
   R(`<div class="row"><button class="btn alt" onclick="xexp()">Quitter</button><span class="mut">${QB.i+1}/${QB.Q.length} · série ×${Math.min(2,1+.1*QB.combo).toFixed(1)}</span></div><div class="card pop ex"><div class="mut">${q.reg} · Question ${q.n}</div><div class="qs">${q.q}</div>${auFig(q)}${Array.isArray(q.ok)?`<div class="mq">⚠ Attention : cette question a ${q.ok.length} bonnes réponses. Coche-les toutes, puis valide.</div>`:''}${q.o.map((o,j)=>`<div class="opt" role="button" tabindex="0" onclick="${Array.isArray(q.ok)?'qbTog':'qbPick'}(${j})"><b>${'ABCD'[j]}.</b> ${o}</div>`).join('')}${Array.isArray(q.ok)?`<button class="btn" id="qv" disabled onclick="qbVal()">Valider mes ${q.ok.length} réponses</button>`:''}</div><div id="fb"></div>`)}
 function qbPick(j){if(QB.done)return;const q=QB.Q[QB.i];QB.done=true;
@@ -308,7 +310,7 @@ function rate(id,n){const x=X(),r=x.ex[id],W=[10,25,50],prev=r?(r.h||[r]).reduce
 // ---- Consultation
 let ci=0,cl=[],flipped=false;
 function consult(ch){cl=ALL.filter(c=>c.ch===ch);ci=0;flipped=false;cview()}
-function cview(){const c=cl[ci];R(`<button class="btn alt" onclick="home()">← Retour</button><p class="mut">Carte ${ci+1}/${cl.length} · difficulté ${'★'.repeat(c.d)}</p><div class="card flip pop" onclick="flipped=!flipped;cview()">${flipped?c.a:'<span class="q">'+c.q+'</span>'}</div><p class="mut">Touche la carte pour la retourner.</p><button class="btn alt" onclick="ci=(ci+cl.length-1)%cl.length;flipped=false;cview()">Précédente</button><button class="btn" onclick="ci=(ci+1)%cl.length;flipped=false;cview()">Suivante</button>`)}
+function cview(){const c=cl[ci];R(`<button class="btn alt" onclick="home()">← Retour</button><p class="mut">Carte ${ci+1}/${cl.length} · difficulté ${'★'.repeat(c.d)}</p><div class="card flip pop" onclick="flipped=!flipped;cview()">${flipped?c.a+auFig({f:[...(c.f||[]),...(c.fr||[])],fa:c.fa}):'<span class="q">'+c.q+'</span>'+auFig(c)}</div><p class="mut">Touche la carte pour la retourner.</p><button class="btn alt" onclick="ci=(ci+cl.length-1)%cl.length;flipped=false;cview()">Précédente</button><button class="btn" onclick="ci=(ci+1)%cl.length;flipped=false;cview()">Suivante</button>`)}
 // ---- Révision
 function rev(ch){ev=false;ALL.forEach(c=>c.again=0);const t=day(),b=c=>P.progression[c.id]?.b||0,due=c=>!P.progression[c.id]||P.progression[c.id].due<=t;
   Q=shuf(ALL.filter(c=>ch==='all'||c.ch===ch)).sort((x,y)=>((b(x)>=MASTER)-(b(y)>=MASTER))||(due(y)-due(x))||(b(x)-b(y))).slice(0,10);
@@ -317,7 +319,7 @@ function qview(){
   if(qi>=Q.length)return end();
   cur=Q[qi];const c=cur;cur.opts=shuf([c.a,...c.p.slice(0,3)]);
   R(`<div class="row"><button class="btn alt" onclick="home()">Quitter</button><span class="mut">${qi+1}/${Q.length} · ${ev?'éval':'combo ×'+Math.min(2,1+.1*combo).toFixed(1)}</span></div>
-  <div class="card pop"><div class="q">${c.q}</div>${cur.opts.map((o,i)=>`<button class="opt" onclick="pick(${i})">${o}</button>`).join('')}
+  <div class="card pop"><div class="q">${c.q}</div>${auFig(c)}${cur.opts.map((o,i)=>`<button class="opt" onclick="pick(${i})">${o}</button>`).join('')}
   </div><div id="fb"></div>`)
 }
 function pick(i){const ok=cur.opts[i]===cur.a;document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(cur.opts[j]===cur.a)b.classList.add('ok');else if(j===i)b.classList.add('ko')});done(ok,false)}
@@ -328,7 +330,7 @@ function done(ok,ty){
   else{combo=0;if(!cur.again){cur.again=1;Q.push(cur)}}
   {const s=P.progression[cur.id]||{b:0};s.b=ok?Math.min(5,s.b+1):Math.max(0,s.b-1);s.due=day()+[0,1,2,4,8,16][s.b];P.progression[cur.id]=s;if(!was&&s.b>=MASTER)nm++}
   {const g=G();if(!ev)g.s.rv++;g.s.mc=Math.max(g.s.mc,combo)}streakBump();P.xp+=xp;P.xp_semaine+=xp;gained+=xp;P.progression._s={ev,ch:Q.ch,ids:Q.map(c=>c.id),qi:qi+1,combo,gained,good};save();bar();
-  const fb=document.getElementById('fb');fb.innerHTML=`<div class="card pop"><b class="${ok?'':'err'}">${ok?'Juste !':'Pas tout à fait.'}</b> <span class="hl">+${xp} XP</span>${ok?'':`<p>Réponse : ${cur.a}</p>`}<button class="btn" onclick="qi++;qview()">Suivant</button></div>`;renderMathInElement(fb,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})
+  const fb=document.getElementById('fb');fb.innerHTML=`<div class="card pop"><b class="${ok?'':'err'}">${ok?'Juste !':'Pas tout à fait.'}</b> <span class="hl">+${xp} XP</span>${ok?'':`<p>Réponse : ${cur.a}</p>`}${auFig({f:cur.fr,fa:cur.fa})}<button class="btn" onclick="qi++;qview()">Suivant</button></div>`;renderMathInElement(fb,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})
 }
 function end(){delete P.progression._s;save();
   if(!ev)return R(`<h1>Séance terminée</h1><div class="card pop"><p><span class="hl">+${gained} XP</span></p><p>${good} bonnes réponses sur ${Q.length}.</p>${nm?`<p>🎉 ${nm} carte${nm>1?'s':''} maîtrisée${nm>1?'s':''} !</p>`:''}<button class="btn" onclick="home()">Accueil</button><button class="btn alt" onclick="board('xp')">Classement</button></div>`);
@@ -392,8 +394,8 @@ function fig(s){
     else if(o.k==='V')e.push(`<path d="M${f(X(o.x))} ${mt}V${mt+ph}" ${sw(o.c,o.w)}/>`);
     else if(o.k==='H')e.push(`<path d="M${ml} ${f(Y(o.y))}H${ml+pw}" ${sw(o.c,o.w)}/>`);
     else if(o.k==='P'||o.k==='A'){let q=o.p;if(o.k==='A'){q=[];for(let a=o.a[0];a<=o.a[1]+1e-9;a+=2)q.push([o.c[0]+o.r*Math.cos(a*Math.PI/180),o.c[1]+o.r*Math.sin(a*Math.PI/180)]);if(o.sec)q.unshift(o.c);if(o.sec||o.f)o.z=1}
-      e.push(`<path d="M${q.map(pt).join('L')}${o.z?'Z':''}" ${sw(o.col||o.c,o.w,o.f,o.fo)}/>`)}
-    else if(o.k==='O')e.push(`<ellipse cx="${f(X(o.c[0]))}" cy="${f(Y(o.c[1]))}" rx="${f(o.r*pw/dx)}" ry="${f(o.r*ph/dy)}" ${sw(o.col,o.w)}/>`);
+      e.push(`<path d="M${q.map(pt).join('L')}${o.z?'Z':''}" ${sw(o.col||o.c,o.w,o.f,o.fo)}${o.dash?' stroke-dasharray="6 4"':''}/>`)}
+    else if(o.k==='O')e.push(`<ellipse cx="${f(X(o.c[0]))}" cy="${f(Y(o.c[1]))}" rx="${f(o.r*pw/dx)}" ry="${f(o.r*ph/dy)}" ${sw(o.col,o.w)}${o.dash?' stroke-dasharray="6 4"':''}/>`);
     else if(o.k==='M'){const[a,b]=[X(o.p[0]),Y(o.p[1])];lb.push(o.m==='x'?`<path d="M${f(a-4.5)} ${f(b-4.5)}l9 9m0 -9l-9 9" stroke="${fcol(o.c)}" stroke-width="2"/>`:`<circle cx="${f(a)}" cy="${f(b)}" r="${o.r||3.4}" fill="${fcol(o.c)}"/>`);if(o.t)lab(o.p,o.t,o.d,o.c)}
     else if(o.k==='T')lab(o.p,o.t,o.d,o.c,o.cl,o.sz)});
   return `<svg viewBox="0 0 ${f(W)} ${f(H)}" width="${f(W)}" aria-hidden="true">${t.join('')}<clipPath id="${id}"><rect x="${ml}" y="${mt}" width="${f(pw)}" height="${f(ph)}"/></clipPath><g clip-path="url(#${id})">${e.join('')}</g>${lb.join('')}</svg>`}

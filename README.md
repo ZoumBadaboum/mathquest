@@ -8,6 +8,18 @@
 ## Ajouter un chapitre
 Dépose un fichier dans `content/` et ajoute son nom dans `content/index.json`.
 
+## Niveaux (v1.15)
+Chaque joueur a un niveau, choisi depuis son **profil** (clic sur l'avatar en haut à gauche, case « Mon niveau ») : **1ère** (par défaut, y compris pour tous les comptes existants) ou **ENIB 2A**. Un joueur ne voit que les chapitres de son niveau : les 1ère ne voient pas les cours ENIB et inversement. Pour l'instant, Exo express (Automatismes, QCM Bac) et Exos types bac sont réservés aux 1ère.
+
+Pour rattacher un chapitre à un niveau, ajoute le champ `niv` dans son JSON (sans ce champ = `"p1"`, donc 1ère) :
+
+```json
+{"id":"en1","titre":"Titre","court":"Court","niveau":"ENIB 2A","niv":"enib2a","cartes":[ ... ]}
+```
+Choisis un `id` de chapitre unique (il préfixe les cartes dans la progression). Pour ajouter un autre niveau : l'ajouter dans la constante `NIVS` d'`index.html`.
+
+Le niveau est stocké dans `progression._g.niv` : **aucune modification de la base Supabase** n'est nécessaire. Ce n'est qu'un filtre d'affichage, pas une protection : les fichiers de `content/` sont publics sur GitHub Pages. Le classement n'est pas modifié (il affiche les chapitres du niveau de celui qui le regarde).
+
 ```json
 {"id":"xx","titre":"Titre","niveau":"1ère Spé","cartes":[
  {"id":"1","d":1,"q":"Question ($LaTeX$)","a":"Bonne réponse","p":["Piège 1","Piège 2","Piège 3"]}]}
@@ -54,3 +66,8 @@ La section « Exo express » de l'accueil regroupe deux cartes : **Automatismes*
 
 ## Corrections rédigées (exos types bac)
 Les corrections des 33 exos sont rédigées « copie de bac » dans `tools/corrections_redigees.json` (identifiant d'exo → liste de textes markdown, dans l'ordre des boutons « Voir la correction »). Après toute régénération de `content/exos_bac.json` (script `convert_annales.py`), relance `python tools/apply_corrections.py` (pip install mistune) pour les réappliquer.
+
+## Figures dans les flash cards (v1.16)
+Une carte peut avoir deux champs optionnels : `f` (figures affichées **avec la question**, quand elles sont nécessaires pour répondre) et `fr` (figures **révélées après la réponse**, et au verso en mode Consulter). Chaque entrée est soit une figure complète (même format que les figures des annales : `ax`, `d`, …, ou `{"svg": "<svg…>"}` pour du SVG pré-dessiné), soit un **nom** qui renvoie à `figs[nom]` dans le fichier du chapitre, ce qui permet de partager une figure entre plusieurs cartes. Un champ `fa` donne le texte alternatif. Les éléments `P`, `A` et `O` acceptent `"dash":1` pour le trait pointillé.
+
+Évite `<`, `>` et `$` dans les étiquettes des figures (le texte est nettoyé et KaTeX s'exécute sur la page).
